@@ -7,3 +7,5 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # NextAuth server secret appears in server bundles; expected for Next.js on Netlify.
+  SECRETS_SCAN_OMIT_KEYS = "NEXTAUTH_SECRET"

@@ -4,7 +4,7 @@ import { findAccount } from "./store";
 import { normalizeStudentId, verifyStudentLogin } from "./roster";
 
 export const authOptions: AuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET ?? "jordan-studio-local-dev-secret",
+  secret: process.env.NEXTAUTH_SECRET,
   session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
   pages: {
     signIn: "/login",
