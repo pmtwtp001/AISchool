@@ -65,8 +65,12 @@ export async function readStore(): Promise<StoreData> {
 }
 
 async function writeStore(data: StoreData) {
-  await ensureStore();
-  await writeFile(STORE_PATH, JSON.stringify(data, null, 2), "utf8");
+  try {
+    await ensureStore();
+    await writeFile(STORE_PATH, JSON.stringify(data, null, 2), "utf8");
+  } catch {
+    // Netlify / serverless: read-only disk; caller still returns roster-backed data.
+  }
 }
 
 function rosterToAccount(row: RosterRow, profile: StudentProfile & { updatedAt?: string }): Account {

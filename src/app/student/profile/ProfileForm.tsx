@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { readFontSizePreference, writeFontSizePreference } from "@/lib/fontSizePreference";
 import { FontSize, StudentProfile } from "@/lib/types";
 
 export function ProfileForm({
@@ -12,6 +13,13 @@ export function ProfileForm({
 }) {
   const [form, setForm] = useState(initial);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    setForm((current) => ({
+      ...current,
+      fontSize: readFontSizePreference(current.fontSize),
+    }));
+  }, []);
 
   async function save(next = form) {
     const response = await fetch("/api/profile", {
@@ -80,6 +88,7 @@ export function ProfileForm({
               onClick={() => {
                 const next = { ...form, fontSize: value };
                 setForm(next);
+                writeFontSizePreference(value);
                 void save(next);
               }}
               type="button"

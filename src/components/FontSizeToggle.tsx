@@ -2,13 +2,11 @@
 
 import { FontSize } from "@/lib/types";
 
-const ORDER: FontSize[] = ["standard", "large", "xlarge"];
-
-const LABELS: Record<FontSize, string> = {
-  standard: "標準",
-  large: "大",
-  xlarge: "特大",
-};
+const OPTIONS: Array<{ value: FontSize; label: string }> = [
+  { value: "standard", label: "標準" },
+  { value: "large", label: "大" },
+  { value: "xlarge", label: "特大" },
+];
 
 export function FontSizeToggle({
   value,
@@ -19,23 +17,40 @@ export function FontSizeToggle({
   onChange: (next: FontSize) => void;
   light?: boolean;
 }) {
-  function cycle() {
-    const index = ORDER.indexOf(value);
-    const next = ORDER[(index + 1) % ORDER.length];
-    onChange(next);
-  }
-
   return (
-    <button
+    <div
       className={
         light
-          ? "rounded-full border border-white/40 bg-white/10 px-3 py-1.5 text-sm font-medium text-white"
-          : "rounded-full border border-[#c9d6ea] bg-white px-3 py-2 text-sm font-medium text-[#16325c]"
+          ? "flex rounded-full border border-white/35 bg-white/10 p-0.5"
+          : "flex rounded-full border border-[#c9d6ea] bg-white p-0.5"
       }
-      onClick={cycle}
-      type="button"
+      role="group"
+      aria-label="字大小"
     >
-      字：{LABELS[value]}
-    </button>
+      {OPTIONS.map((option) => {
+        const active = value === option.value;
+        return (
+          <button
+            key={option.value}
+            className={
+              light
+                ? `min-h-9 min-w-[2.75rem] rounded-full px-2 text-xs font-semibold ${
+                    active ? "bg-white text-[#050f2a]" : "text-white"
+                  }`
+                : `min-h-10 min-w-[3rem] rounded-full px-2.5 text-sm font-medium ${
+                    active ? "bg-[#1f4fbf] text-white" : "text-[#16325c]"
+                  }`
+            }
+            type="button"
+            aria-pressed={active}
+            onClick={() => {
+              if (option.value !== value) onChange(option.value);
+            }}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
