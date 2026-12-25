@@ -26,6 +26,6 @@ export const DEMO_KITCHEN_URL =
   "/assets/original/raw/a3dcde6f-117a-4f8b-8168-2ff76740e20e.webp";
 
 /** @deprecated 使用雪碧图 */
-export function industryImageSrc(id: string) {
+export function industryImageSrc(_id: string) {
   return INDUSTRY_SPRITE_URL;
 }
