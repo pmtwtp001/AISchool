@@ -52,3 +52,32 @@ STUDENT_ROSTER_EDIT_URL=https://docs.google.com/spreadsheets/d/試算表ID/edit
 5. 重啟 `npm run dev`。後台可點「打開學員試算表」編輯；改完試算表約 1 分鐘內網站會讀到新名單。
 
 `.env.local` **未設定** `STUDENT_ROSTER_CSV_URL` 時，使用本機 `data/roster.csv`。
+
+## 本機打包
+
+```bat
+cd jordan-studio
+npm install
+npm run build
+```
+
+成功後會產生 `.next` 資料夾（給 Netlify 雲端建置用，不必手動上傳）。
+
+## 部署到 Netlify
+
+1. 登入 [Netlify](https://www.netlify.com/) → **Add new site** → **Import an existing project** → 選 GitHub **`pmtwtp001/AISchool`**。
+2. 建置設定（有 `netlify.toml` 會自動帶入）：
+   - **Build command:** `npm run build`
+   - **Base directory:** 留空（repo 根目錄就是專案）
+3. **Site configuration → Environment variables** 新增：
+
+| 變數 | 說明 |
+|------|------|
+| `NEXTAUTH_URL` | 正式網址，例如 `https://你的網站.netlify.app`（部署完用 Netlify 給的網域） |
+| `NEXTAUTH_SECRET` | 隨機長字串（與本機可不同） |
+| `STUDENT_ROSTER_CSV_URL` | Google 試算表 CSV 網址 |
+| `STUDENT_ROSTER_EDIT_URL` | 試算表編輯連結 |
+
+4. **Deploy site**。第一次完成後，把 `NEXTAUTH_URL` 改成實際網址再 **Redeploy** 一次（登入 cookie 才正確）。
+
+**注意：** Netlify 上「我的資料」寫入 `store.json` **可能無法長期保存**（無狀態主機）。學員名單以 Google 試算表為準沒問題；若正式上線要穩定存 profile，之後需改雲端資料庫或 Netlify Blobs。
