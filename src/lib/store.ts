@@ -17,11 +17,15 @@ function emptyStore(): StoreData {
 }
 
 async function ensureStore() {
-  await mkdir(DATA_DIR, { recursive: true });
   try {
-    await readFile(STORE_PATH, "utf8");
+    await mkdir(DATA_DIR, { recursive: true });
+    try {
+      await readFile(STORE_PATH, "utf8");
+    } catch {
+      await writeFile(STORE_PATH, JSON.stringify(emptyStore(), null, 2), "utf8");
+    }
   } catch {
-    await writeFile(STORE_PATH, JSON.stringify(emptyStore(), null, 2), "utf8");
+    // Netlify / serverless may use a read-only filesystem; login still works from roster.
   }
 }
 
@@ -46,9 +50,18 @@ function migrateLegacyStore(parsed: unknown): StoreData {
 }
 
 export async function readStore(): Promise<StoreData> {
-  await ensureStore();
-  const raw = await readFile(STORE_PATH, "utf8");
-  return migrateLegacyStore(JSON.parse(raw) as unknown);
+  try {
+    const raw = await readFile(STORE_PATH, "utf8");
+    return migrateLegacyStore(JSON.parse(raw) as unknown);
+  } catch {
+    await ensureStore();
+    try {
+      const raw = await readFile(STORE_PATH, "utf8");
+      return migrateLegacyStore(JSON.parse(raw) as unknown);
+    } catch {
+      return emptyStore();
+    }
+  }
 }
 
 async function writeStore(data: StoreData) {

@@ -1,7 +1,7 @@
 import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { findAccount } from "./store";
-import { normalizeStudentId, verifyStudentLogin } from "./roster";
+import { findRosterRow, normalizeStudentId, verifyStudentLogin } from "./roster";
 
 export const authOptions: AuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
@@ -35,8 +35,8 @@ export const authOptions: AuthOptions = {
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider !== "student" || !user.id) return false;
-      const saved = await findAccount(user.id);
-      return Boolean(saved && saved.status === "active");
+      const row = await findRosterRow(user.id);
+      return row?.status === "active";
     },
     async jwt({ token, user }) {
       if (user?.id) {

@@ -36,7 +36,7 @@ export function LoginForm() {
         <input
           className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
           autoComplete="username"
-          placeholder="例如：alice2025"
+          placeholder="請輸入學號"
           value={studentId}
           onChange={(event) => setStudentId(event.target.value)}
         />
