@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { writePromptDraft } from "@/lib/promptDraft";
 import { copyText } from "@/lib/clipboard";
 import { INDUSTRIES, industryPrompt } from "@/lib/content";
 import { OpenAppAfterCopy } from "@/components/AppOpenLinks";
@@ -15,6 +16,10 @@ export function InspirationClient({ contact }: { contact: string }) {
     () => (selected ? industryPrompt(selected.title, product || "（未填商品或服務）", contact) : ""),
     [contact, product, selected],
   );
+
+  useEffect(() => {
+    if (prompt.trim()) writePromptDraft(prompt);
+  }, [prompt]);
 
   const groups = ["我賣東西", "我提供服務"] as const;
 

@@ -8,7 +8,7 @@ import { VideoFlowWizard } from "@/components/VideoFlowWizard";
 import { OpenAppAfterCopy } from "@/components/AppOpenLinks";
 import { IndustrySpriteIcon } from "@/components/IndustrySpriteIcon";
 
-const DRAFT_KEY = "jordan-studio:prompt-draft";
+import { readPromptDraft, writePromptDraft } from "@/lib/promptDraft";
 const PRACTICE_TEXT = "這是一段練習用文字。請在 AI 工具裡長按貼上，確認有貼上再刪掉也可以。";
 
 export function HomeClient() {
@@ -17,54 +17,48 @@ export function HomeClient() {
   const [practiceHint, setPracticeHint] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(DRAFT_KEY);
-      if (saved) setDraft(saved);
-    } catch {
-      /* ignore */
-    }
+    const saved = readPromptDraft();
+    if (saved) setDraft(saved);
   }, []);
 
   const active = activeId ? getHomeCard(activeId) : null;
 
   const saveDraft = useCallback((text: string) => {
     setDraft(text);
-    try {
-      if (text.trim()) localStorage.setItem(DRAFT_KEY, text);
-      else localStorage.removeItem(DRAFT_KEY);
-    } catch {
-      /* ignore */
-    }
+    writePromptDraft(text);
   }, []);
 
   async function practicePaste() {
     const ok = await copyText(PRACTICE_TEXT);
-    setPracticeHint(ok ? "已複製練習文字，請打開 Muse 或 Google Flow 試著貼上。" : "複製失敗，請長按選取後手動複製。");
+    if (ok) writePromptDraft(PRACTICE_TEXT);
+    setPracticeHint(ok ? "已複製練習文字，請按上方 Meta AI 等按鈕打開 App 試著貼上。" : "複製失敗，請長按選取後手動複製。");
   }
 
   if (active) {
     return (
       <div className="grid gap-4">
-        <nav className="flex flex-wrap gap-2">
-          <button
-            className="rounded-full border border-[#c9d6ea] px-4 py-2 text-sm"
-            onClick={() => setActiveId(null)}
-            type="button"
-          >
-            ← 上一步
-          </button>
-          <button
-            className="rounded-full border border-[#c9d6ea] px-4 py-2 text-sm"
-            onClick={() => setActiveId(null)}
-            type="button"
-          >
-            🏠 首頁
-          </button>
-        </nav>
         {active.hubSection === "video" ? (
           <VideoFlowWizard card={active} onBack={() => setActiveId(null)} onPromptChange={saveDraft} />
         ) : (
-          <PromptBuilder card={active} onPromptChange={saveDraft} />
+          <>
+            <nav className="flex flex-wrap gap-2">
+              <button
+                className="rounded-full border border-[#c9d6ea] px-4 py-2 text-sm"
+                onClick={() => setActiveId(null)}
+                type="button"
+              >
+                ← 上一步
+              </button>
+              <button
+                className="rounded-full border border-[#c9d6ea] px-4 py-2 text-sm"
+                onClick={() => setActiveId(null)}
+                type="button"
+              >
+                🏠 首頁
+              </button>
+            </nav>
+            <PromptBuilder card={active} onPromptChange={saveDraft} />
+          </>
         )}
       </div>
     );
@@ -105,7 +99,7 @@ function HomeHub({
           <br />
           做自己的影片
         </h1>
-        <p className="mt-3 text-sm text-[#c5d4f5]">
+        <p className="mt-3 text-base leading-relaxed text-[#c5d4f5]">
           點一點、填兩格，
           <br />
           貼到 App 就做好。
@@ -114,7 +108,7 @@ function HomeHub({
         <img
           alt=""
           className="mx-auto mt-4 max-h-48 w-auto rounded-2xl shadow-lg"
-          src="/assets/original/raw/b57b6e3d-29e4-4325-a4af-cdc70e1d5ef1.webp"
+          src="/assets/original/raw/hero-young-korean.jpg"
         />
         <button
           className="mt-5 w-full rounded-2xl border border-white/80 bg-transparent px-4 py-3 font-semibold text-white"

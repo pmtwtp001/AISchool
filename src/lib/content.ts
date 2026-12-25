@@ -27,7 +27,7 @@ export const HOME_CARDS: PromptCard[] = [
     hubSection: "video",
     hubFeatured: true,
     hubCta: "開始 >",
-    hubThumb: "/assets/original/raw/b57b6e3d-29e4-4325-a4af-cdc70e1d5ef1.webp",
+    hubThumb: "/assets/home-cards/hub-card-video-10.jpg",
     fields: [
       { key: "who", label: "畫面裡是誰", placeholder: "例如：我自己、店裡的店員" },
       { key: "what", label: "這 10 秒要講什麼", placeholder: "例如：今天現烤出爐" },
@@ -40,7 +40,7 @@ export const HOME_CARDS: PromptCard[] = [
     title: "主辦單位影片",
     summary: "課程主辦單位，圖都準備好了",
     hubSection: "video",
-    hubThumb: "/assets/original/raw/a3dcde6f-117a-4f8b-8168-2ff76740e20e.webp",
+    hubThumb: "/assets/home-cards/hub-card-host.jpg",
     fields: [
       { key: "who", label: "這次要介紹什麼", placeholder: "例如：本期工作坊主題" },
       { key: "what", label: "想讓學員記住的一句話", placeholder: "例如：跟著步驟做，今天就能完成" },
@@ -53,7 +53,7 @@ export const HOME_CARDS: PromptCard[] = [
     title: "30 秒影片",
     summary: "介紹得更清楚",
     hubSection: "video",
-    hubThumb: "/assets/original/raw/b57b6e3d-29e4-4325-a4af-cdc70e1d5ef1.webp",
+    hubThumb: "/assets/home-cards/hub-card-video-30.jpg",
     fields: [
       { key: "who", label: "要介紹誰或什麼", placeholder: "例如：小安工作室" },
       { key: "what", label: "觀眾聽完要記住什麼", placeholder: "例如：週末可預約體驗課" },
@@ -66,7 +66,7 @@ export const HOME_CARDS: PromptCard[] = [
     title: "節日賀卡",
     summary: "8 種卡片",
     hubSection: "video",
-    hubSpriteIndustryId: "event",
+    hubThumb: "/assets/home-cards/hub-card-festival.jpg",
     fields: [
       { key: "who", label: "要送給誰", placeholder: "例如：媽媽、老客戶" },
       { key: "what", label: "想說的一句話", placeholder: "例如：謝謝你一直照顧我們" },
@@ -79,7 +79,7 @@ export const HOME_CARDS: PromptCard[] = [
     title: "人物三視圖",
     summary: "做一次，每支影片都能用",
     hubSection: "image",
-    hubThumb: "/assets/original/raw/b57b6e3d-29e4-4325-a4af-cdc70e1d5ef1.webp",
+    hubThumb: "/assets/home-cards/hub-card-portrait.jpg",
     fields: [
       { key: "who", label: "這個人的特徵", placeholder: "例如：短髮、戴眼鏡、穿白襯衫" },
       { key: "what", label: "要保持的感覺", placeholder: "例如：親切、乾淨、專業" },
@@ -92,7 +92,7 @@ export const HOME_CARDS: PromptCard[] = [
     title: "產品三視圖、場景圖、首幀圖",
     summary: "選產業，照順序做",
     hubSection: "image",
-    hubSpriteIndustryId: "food",
+    hubThumb: "/assets/home-cards/hub-card-product.jpg",
     fields: [
       { key: "who", label: "產品名稱與外觀", placeholder: "例如：白色馬克杯，杯身有藍色線條" },
       { key: "what", label: "要放在什麼場景", placeholder: "例如：早晨窗邊的木桌" },
@@ -210,16 +210,18 @@ export const TOOLBOX_CARDS: PromptCard[] = [
 export const TOOLBAR_APP_LINKS = [
   { name: "Meta AI", href: "https://www.meta.ai/" },
   { name: "Gemini", href: "https://gemini.google.com/chat" },
+  { name: "ChatGPT", href: "https://chatgpt.com/" },
   { name: "Muse", href: "https://muse.ai/chat" },
 ] as const;
 
 /** After copying a prompt — original shows Muse + Google Flow. */
 export const OPEN_APP_LINKS = [
+  { name: "ChatGPT", href: "https://chatgpt.com/" },
   { name: "Muse", href: "https://muse.ai/chat" },
   { name: "Google Flow", href: "https://flow.google.com/" },
 ] as const;
 
-export const COPY_THEN_OPEN_LABEL = "已經複製好了？直接打開 App";
+export const COPY_THEN_OPEN_LABEL = "按下方 App：會先複製提示詞，再打開";
 
 /** @deprecated Use TOOLBAR_APP_LINKS or OPEN_APP_LINKS */
 export const APP_LINKS = [...TOOLBAR_APP_LINKS];

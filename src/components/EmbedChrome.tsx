@@ -8,7 +8,7 @@ export function EmbedChrome({ fontSize }: { fontSize: FontSize }) {
       <span className="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-3">
         <span>
           <span className="block text-sm font-semibold tracking-wide">Jordan AI 學院</span>
-          <span className="block text-xs text-[#9eb4e8]">提示詞小卡</span>
+          <span className="block text-sm text-[#9eb4e8]">提示詞小卡</span>
         </span>
         <StudentHeaderControls fontSize={fontSize} dark />
       </span>
