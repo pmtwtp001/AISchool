@@ -8,6 +8,7 @@ export function LoginForm() {
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPin, setShowPin] = useState(false);
 
   return (
     <form
@@ -42,14 +43,24 @@ export function LoginForm() {
       </label>
       <label className="grid gap-1">
         <span className="font-medium">密碼</span>
-        <input
-          className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
-          autoComplete="current-password"
-          placeholder="管理員給你的密碼"
-          type="password"
-          value={pin}
-          onChange={(event) => setPin(event.target.value)}
-        />
+        <div className="relative">
+          <input
+            className="w-full rounded-2xl border border-[#c9d6ea] px-4 py-3 pr-24"
+            autoComplete="current-password"
+            placeholder="管理員給你的密碼"
+            type={showPin ? "text" : "password"}
+            value={pin}
+            onChange={(event) => setPin(event.target.value)}
+          />
+          <button
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-medium text-[#1f4fbf] hover:bg-[#eef3fc]"
+            type="button"
+            aria-pressed={showPin}
+            onClick={() => setShowPin((visible) => !visible)}
+          >
+            {showPin ? "隱藏" : "顯示"}
+          </button>
+        </div>
       </label>
       <p className="text-sm text-[#4d6280]">登入成功後會記住這台裝置，一般不必每次重打學號與密碼。</p>
       <button
