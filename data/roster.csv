@@ -1,3 +1,3 @@
 studentId,pin,name,role,status,home,inspiration,toolbox,vip,profile
-jordan,admin123,Jordan 管理员,admin,active,yes,yes,yes,yes,yes
+cs,admin123,CS 管理员,admin,active,yes,yes,yes,yes,yes
 demo,demo123,示范学员,student,active,yes,yes,no,no,yes

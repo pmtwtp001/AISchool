@@ -1,0 +1,961 @@
+[
+  {
+    "slug": "kids-say-it-clearly",
+    "path": "/learn/kids-say-it-clearly/",
+    "title": "說清楚，AI 才聽得懂",
+    "description": "描述顏色、大小和動作，讓 AI 更懂你的想像。",
+    "image": "/media/alice/alice-kids-say-it-clearly.webp"
+  },
+  {
+    "slug": "tweens-five-blanks",
+    "path": "/learn/tweens-five-blanks/",
+    "title": "提示詞五個空格",
+    "description": "任務、對象、目的、限制、格式，五個線索讓請求更清楚。",
+    "image": "/media/alice/alice-tweens-five-blanks.webp"
+  },
+  {
+    "slug": "work-long-report",
+    "path": "/learn/work-long-report/",
+    "title": "五十頁報告的夜視鏡",
+    "description": "用 AI 摘要長文件，並逐項核對原文數據與頁碼。",
+    "image": "/media/alice/alice-work-long-report.webp"
+  },
+  {
+    "slug": "fun-dream",
+    "path": "/learn/fun-dream/",
+    "title": "夢見掉牙齒？",
+    "description": "把傳統解夢當作文化參考與心情整理，不當成預言。",
+    "image": "/media/alice/alice-fun-dream.webp"
+  },
+  {
+    "slug": "shop-product-story",
+    "path": "/learn/shop-product-story/",
+    "title": "商品故事寫出來",
+    "description": "用產品來源與製作故事寫文案，不誇大、不保證成果。",
+    "image": "/media/alice/alice-shop-product-story.webp"
+  },
+  {
+    "slug": "blessing-video",
+    "path": "/learn/blessing-video/",
+    "title": "會說話的祝福影片",
+    "description": "用照片、自己的聲音與清楚字幕，做一段祝福影片。",
+    "image": "/media/alice/alice-blessing-video.webp"
+  },
+  {
+    "slug": "care-step-cards",
+    "path": "/learn/care-step-cards/",
+    "title": "刷牙的六張小卡",
+    "description": "把日常動作拆成簡單步驟圖卡，支持長輩自主完成。",
+    "image": "/media/alice/alice-care-step-cards.webp"
+  },
+  {
+    "slug": "kids-what-is-ai",
+    "path": "/learn/kids-what-is-ai/",
+    "title": "AI 是什麼？",
+    "description": "認識 AI 是會學習與回應的電腦工具，不是魔法，也沒有真正的情緒。",
+    "image": "/media/alice/alice-kids-what-is-ai.webp"
+  },
+  {
+    "slug": "kids-ai-can-be-wrong",
+    "path": "/learn/kids-ai-can-be-wrong/",
+    "title": "AI 也會說錯話",
+    "description": "發現 AI 回答奇怪時，先停下來，和大人一起查證。",
+    "image": "/media/alice/alice-kids-ai-can-be-wrong.webp"
+  },
+  {
+    "slug": "kids-keep-secrets",
+    "path": "/learn/kids-keep-secrets/",
+    "title": "我的秘密不告訴 AI",
+    "description": "認識個人資料，知道全名、地址和學校等資訊要保密。",
+    "image": "/media/alice/alice-kids-keep-secrets.webp"
+  },
+  {
+    "slug": "kids-dream-animal",
+    "path": "/learn/kids-dream-animal/",
+    "title": "我的夢想動物",
+    "description": "點子是自己的，AI 幫忙畫。",
+    "image": "/media/alice/alice-kids-dream-animal.webp"
+  },
+  {
+    "slug": "kids-time-to-stop",
+    "path": "/learn/kids-time-to-stop/",
+    "title": "時間到，說再見",
+    "description": "使用 AI 或螢幕也要休息，並遵守和家人約定的時間。",
+    "image": "/media/alice/alice-kids-time-to-stop.webp"
+  },
+  {
+    "slug": "kids-owl-storyteller",
+    "path": "/learn/kids-owl-storyteller/",
+    "title": "圖書館的貓頭鷹精靈",
+    "description": "AI 可以換一種方式說故事，也要和書本資料核對。",
+    "image": "/media/alice/alice-kids-owl-storyteller.webp"
+  },
+  {
+    "slug": "tweens-tutor-not-ghostwriter",
+    "path": "/learn/tweens-tutor-not-ghostwriter/",
+    "title": "AI 是家教，不是代寫",
+    "description": "用 AI 問問題、找思路，再用自己的話完成作業。",
+    "image": "/media/alice/alice-tweens-tutor-not-ghostwriter.webp"
+  },
+  {
+    "slug": "tweens-fact-check",
+    "path": "/learn/tweens-fact-check/",
+    "title": "查證三步驟",
+    "description": "看來源、看日期、多比對，重要資訊至少確認兩個可靠來源。",
+    "image": "/media/alice/alice-tweens-fact-check.webp"
+  },
+  {
+    "slug": "tweens-deepfake-call",
+    "path": "/learn/tweens-deepfake-call/",
+    "title": "媽媽的聲音是假的？",
+    "description": "AI 能模仿聲音與臉孔；遇到催促給錢或密碼的訊息要先停下來查證。",
+    "image": "/media/alice/alice-tweens-deepfake-call.webp"
+  },
+  {
+    "slug": "tweens-science-poster",
+    "path": "/learn/tweens-science-poster/",
+    "title": "科展海報一起做",
+    "description": "讓 AI 協助提問和整理資料，實驗由自己執行，結果由自己核對。",
+    "image": "/media/alice/alice-tweens-science-poster.webp"
+  },
+  {
+    "slug": "tweens-respect-copyright",
+    "path": "/learn/tweens-respect-copyright/",
+    "title": "別人的作品不能隨便用",
+    "description": "使用作品前先確認授權、取得同意，並清楚標示來源。",
+    "image": "/media/alice/alice-tweens-respect-copyright.webp"
+  },
+  {
+    "slug": "tweens-ai-bias",
+    "path": "/learn/tweens-ai-bias/",
+    "title": "為什麼科學家都長一樣？",
+    "description": "AI 的結果會受訓練資料影響；加入多元描述並檢查呈現方式。",
+    "image": "/media/alice/alice-tweens-ai-bias.webp"
+  },
+  {
+    "slug": "tweens-little-director",
+    "path": "/learn/tweens-little-director/",
+    "title": "我是小小導演",
+    "description": "先由自己決定故事和分鏡，再用 AI 協助製作並檢查成品。",
+    "image": "/media/alice/alice-tweens-little-director.webp"
+  },
+  {
+    "slug": "work-email",
+    "path": "/learn/work-email/",
+    "title": "三分鐘寫好一封信",
+    "description": "讓 AI 協助草擬信件，再檢查語氣、姓名、日期和事實。",
+    "image": "/media/alice/alice-work-email.webp"
+  },
+  {
+    "slug": "work-meeting-notes",
+    "path": "/learn/work-meeting-notes/",
+    "title": "會議紀錄不再熬夜",
+    "description": "把筆記整理成決議、待辦與待確認事項，並回看原始紀錄核對。",
+    "image": "/media/alice/alice-work-meeting-notes.webp"
+  },
+  {
+    "slug": "work-slides-outline",
+    "path": "/learn/work-slides-outline/",
+    "title": "簡報先有骨架",
+    "description": "先依聽眾、時間和目的規劃大綱，再用真實資料支持重點。",
+    "image": "/media/alice/alice-work-slides-outline.webp"
+  },
+  {
+    "slug": "work-data-safety",
+    "path": "/learn/work-data-safety/",
+    "title": "公司機密不外貼",
+    "description": "處理客戶個資、未公開財報或合約前，先遵守公司規範並確認核准工具。",
+    "image": "/media/alice/alice-work-data-safety.webp"
+  },
+  {
+    "slug": "freelance-content-calendar",
+    "path": "/learn/freelance-content-calendar/",
+    "title": "一週內容一次排好",
+    "description": "用 AI 規劃一週內容，再把真實經驗和個人風格放回作品。",
+    "image": "/media/alice/alice-freelance-content-calendar.webp"
+  },
+  {
+    "slug": "freelance-feedback-list",
+    "path": "/learn/freelance-feedback-list/",
+    "title": "客戶意見變成修改清單",
+    "description": "把模糊回饋拆成可執行項目，對不清楚的要求先向客戶確認。",
+    "image": "/media/alice/alice-freelance-feedback-list.webp"
+  },
+  {
+    "slug": "freelance-own-style",
+    "path": "/learn/freelance-own-style/",
+    "title": "我的風格，我來把關",
+    "description": "讓 AI 協助發想與試構圖，保留自己的判斷、創作和客戶溝通。",
+    "image": "/media/alice/alice-freelance-own-style.webp"
+  },
+  {
+    "slug": "freelance-three-deadlines",
+    "path": "/learn/freelance-three-deadlines/",
+    "title": "三個案子同一天交",
+    "description": "把工作分成 AI 可先處理與需要親自完成，並檢查每一項成果。",
+    "image": "/media/alice/alice-freelance-three-deadlines.webp"
+  },
+  {
+    "slug": "shop-one-photo-three-posts",
+    "path": "/learn/shop-one-photo-three-posts/",
+    "title": "一張照片，三種貼文",
+    "description": "把一份商品素材改寫成不同格式，發布前核對價格與營業資訊。",
+    "image": "/media/alice/alice-shop-one-photo-three-posts.webp"
+  },
+  {
+    "slug": "shop-reply-comments",
+    "path": "/learn/shop-reply-comments/",
+    "title": "留言回覆有溫度",
+    "description": "用 AI 起草回覆，再以真誠語氣說明能做到的改善。",
+    "image": "/media/alice/alice-shop-reply-comments.webp"
+  },
+  {
+    "slug": "shop-night-assistant",
+    "path": "/learn/shop-night-assistant/",
+    "title": "深夜的 AI 小店長",
+    "description": "讓 AI 協助回答已確認的常見問題，把健康、客訴和退款問題交給真人。",
+    "image": "/media/alice/alice-shop-night-assistant.webp"
+  },
+  {
+    "slug": "beginner-first-chat",
+    "path": "/learn/beginner-first-chat/",
+    "title": "第一次跟 AI 說話",
+    "description": "從一個日常問題開始，再補充條件讓回答貼近需要。",
+    "image": "/media/alice/alice-beginner-first-chat.webp"
+  },
+  {
+    "slug": "beginner-ask-again",
+    "path": "/learn/beginner-ask-again/",
+    "title": "不滿意？再說一次",
+    "description": "直接指出哪裡不合用，再補充長度、例子或語氣。",
+    "image": "/media/alice/alice-beginner-ask-again.webp"
+  },
+  {
+    "slug": "beginner-first-card",
+    "path": "/learn/beginner-first-card/",
+    "title": "我的第一張祝福卡",
+    "description": "先說明顏色、主角和背景，再加上自己的祝福話語。",
+    "image": "/media/alice/alice-beginner-first-card.webp"
+  },
+  {
+    "slug": "beginner-plain-words",
+    "path": "/learn/beginner-plain-words/",
+    "title": "不用學程式也能用 AI",
+    "description": "用日常說法描述需求，先看草稿，再補充真實情況。",
+    "image": "/media/alice/alice-beginner-plain-words.webp"
+  },
+  {
+    "slug": "beginner-portfolio-page",
+    "path": "/learn/beginner-portfolio-page/",
+    "title": "一個下午做出作品集",
+    "description": "分步說明作品集頁面需求，每次調整一項，並在手機與電腦檢查。",
+    "image": "/media/alice/alice-beginner-portfolio-page.webp"
+  },
+  {
+    "slug": "senior-voice-input",
+    "path": "/learn/senior-voice-input/",
+    "title": "不用打字，用說的就好",
+    "description": "用語音提問、放大文字並朗讀回答，讓手機操作更輕鬆。",
+    "image": "/media/alice/alice-senior-voice-input.webp"
+  },
+  {
+    "slug": "senior-health-rumor",
+    "path": "/learn/senior-health-rumor/",
+    "title": "群組傳來的健康祕方",
+    "description": "健康訊息先看來源和日期，再向醫療專業人員確認。",
+    "image": "/media/alice/alice-senior-health-rumor.webp"
+  },
+  {
+    "slug": "senior-investment-scam",
+    "path": "/learn/senior-investment-scam/",
+    "title": "「保證獲利」的投資老師",
+    "description": "辨識深偽投資詐騙，遇到可疑邀約先停下來查證。",
+    "image": "/media/alice/alice-senior-investment-scam.webp"
+  },
+  {
+    "slug": "senior-doctor-questions",
+    "path": "/learn/senior-doctor-questions/",
+    "title": "看診前，先把問題寫下來",
+    "description": "讓 AI 幫忙整理症狀和看診問題，不讓 AI 代替醫師診斷。",
+    "image": "/media/alice/alice-senior-doctor-questions.webp"
+  },
+  {
+    "slug": "senior-photo-memories",
+    "path": "/learn/senior-photo-memories/",
+    "title": "老照片裡的故事",
+    "description": "把口述回憶整理成文字，並由本人核對年份和細節。",
+    "image": "/media/alice/alice-senior-photo-memories.webp"
+  },
+  {
+    "slug": "senior-slow-travel",
+    "path": "/learn/senior-slow-travel/",
+    "title": "說走就走的慢旅行",
+    "description": "清楚說明步行量、交通和休息需求，再自行確認行程資訊。",
+    "image": "/media/alice/alice-senior-slow-travel.webp"
+  },
+  {
+    "slug": "senior-learn-with-grandkids",
+    "path": "/learn/senior-learn-with-grandkids/",
+    "title": "阿公阿嬤也是 AI 學生",
+    "description": "祖孫輪流提出想法，一起檢查 AI 創作結果。",
+    "image": "/media/alice/alice-senior-learn-with-grandkids.webp"
+  },
+  {
+    "slug": "photo-restore",
+    "path": "/learn/photo-restore/",
+    "title": "刮傷的全家福變清楚了",
+    "description": "修復舊照片後與原圖對照，保留原始照片。",
+    "image": "/media/alice/alice-photo-restore.webp"
+  },
+  {
+    "slug": "photo-animate",
+    "path": "/learn/photo-animate/",
+    "title": "阿公在照片裡笑了",
+    "description": "讓舊照片動起來前先徵得家人同意，分享時標示 AI 製作。",
+    "image": "/media/alice/alice-photo-animate.webp"
+  },
+  {
+    "slug": "photo-younger",
+    "path": "/learn/photo-younger/",
+    "title": "回到二十歲的我",
+    "description": "只用自己的照片娛樂創作，避免挪用他人臉孔。",
+    "image": "/media/alice/alice-photo-younger.webp"
+  },
+  {
+    "slug": "outfit-change",
+    "path": "/learn/outfit-change/",
+    "title": "一鍵換上旗袍",
+    "description": "用自己的照片試穿造型，並檢查手部和服裝細節。",
+    "image": "/media/alice/alice-outfit-change.webp"
+  },
+  {
+    "slug": "retro-video",
+    "path": "/learn/retro-video/",
+    "title": "黑白電影裡的老街",
+    "description": "具體描述年代氛圍，避免讓 AI 生成錯誤招牌文字。",
+    "image": "/media/alice/alice-retro-video.webp"
+  },
+  {
+    "slug": "cinematic-video",
+    "path": "/learn/cinematic-video/",
+    "title": "我家的小電影",
+    "description": "用鏡頭、光線和音樂規劃短片，確認配樂授權。",
+    "image": "/media/alice/alice-cinematic-video.webp"
+  },
+  {
+    "slug": "card-good-morning",
+    "path": "/learn/card-good-morning/",
+    "title": "早安圖自己做",
+    "description": "不點不轉來路不明的圖卡連結，自己製作無字圖像並加上祝福。",
+    "image": "/media/alice/alice-card-good-morning.webp"
+  },
+  {
+    "slug": "card-birthday",
+    "path": "/learn/card-birthday/",
+    "title": "給孫女的生日圖",
+    "description": "讓 AI 只畫圖，姓名與生日祝福文字自己輸入並核對。",
+    "image": "/media/alice/alice-card-birthday.webp"
+  },
+  {
+    "slug": "card-festival",
+    "path": "/learn/card-festival/",
+    "title": "中秋節的月亮圖",
+    "description": "清楚列出節日元素，圖像和祝福文字分開製作。",
+    "image": "/media/alice/alice-card-festival.webp"
+  },
+  {
+    "slug": "marketing-video",
+    "path": "/learn/marketing-video/",
+    "title": "三十秒麵包店廣告",
+    "description": "一支短片聚焦一個真實賣點，以三個鏡頭呈現。",
+    "image": "/media/alice/alice-marketing-video.webp"
+  },
+  {
+    "slug": "digital-card",
+    "path": "/learn/digital-card/",
+    "title": "掃一下就認識我",
+    "description": "建立電子名片後，用手機實際掃描 QR Code 並測試每個連結。",
+    "image": "/media/alice/alice-digital-card.webp"
+  },
+  {
+    "slug": "senior-spokesperson",
+    "path": "/learn/senior-spokesperson/",
+    "title": "阿嬤代言人",
+    "description": "本人同意、真實出鏡，只整理本人親口說過的內容。",
+    "image": "/media/alice/alice-senior-spokesperson.webp"
+  },
+  {
+    "slug": "auto-edit-subtitles",
+    "path": "/learn/auto-edit-subtitles/",
+    "title": "剪片上字幕不用熬夜",
+    "description": "讓 AI 先做字幕與粗剪，再逐句校對專有名詞。",
+    "image": "/media/alice/alice-auto-edit-subtitles.webp"
+  },
+  {
+    "slug": "subtitle-translation",
+    "path": "/learn/subtitle-translation/",
+    "title": "讓外國客人也看得懂",
+    "description": "翻譯字幕後請熟悉當地語言的人校對文化詞。",
+    "image": "/media/alice/alice-subtitle-translation.webp"
+  },
+  {
+    "slug": "kids-inflation-shrink-magic",
+    "path": "/learn/kids-inflation-shrink-magic/",
+    "title": "我的錢被施了縮小魔法？",
+    "description": "通膨讓同樣的錢買到的東西變少。",
+    "image": "/media/alice/alice-kids-inflation-shrink-magic.webp"
+  },
+  {
+    "slug": "kids-inflation-why",
+    "path": "/learn/kids-inflation-why/",
+    "title": "為什麼東西會變貴？",
+    "description": "需求增加和生產成本上升都可能推高價格。",
+    "image": "/media/alice/alice-kids-inflation-why.webp"
+  },
+  {
+    "slug": "kids-inflation-what-to-do",
+    "path": "/learn/kids-inflation-what-to-do/",
+    "title": "怎麼對抗縮小魔法？",
+    "description": "比價、分辨需要與想要，並為儲蓄設定目標。",
+    "image": "/media/alice/alice-kids-inflation-what-to-do.webp"
+  },
+  {
+    "slug": "read-image-aloud",
+    "path": "/learn/read-image-aloud/",
+    "title": "拍一下，唸給我聽",
+    "description": "請 AI 讀出通知與說明書，並核對金額、日期和用藥資訊。",
+    "image": "/media/alice/alice-read-image-aloud.webp"
+  },
+  {
+    "slug": "live-translation",
+    "path": "/learn/live-translation/",
+    "title": "出國看不懂菜單",
+    "description": "用相機與語音翻譯溝通，過敏資訊須由店員向廚房確認。",
+    "image": "/media/alice/alice-live-translation.webp"
+  },
+  {
+    "slug": "voice-commands",
+    "path": "/learn/voice-commands/",
+    "title": "說一聲就辦好",
+    "description": "以語音撥電話、設提醒和查天氣，重要動作先確認。",
+    "image": "/media/alice/alice-voice-commands.webp"
+  },
+  {
+    "slug": "kids-is-it-real",
+    "path": "/learn/kids-is-it-real/",
+    "title": "這張圖是真的嗎？",
+    "description": "AI 可以畫出不存在的東西；遇到看似真實的圖片，要和大人一起查證。",
+    "image": "/media/alice/alice-kids-is-it-real.webp"
+  },
+  {
+    "slug": "care-voice-reminder",
+    "path": "/learn/care-voice-reminder/",
+    "title": "「媽，該吃藥囉」",
+    "description": "用語音提醒與電話協助照護，但服藥仍由家人或照護者確認。",
+    "image": "/media/alice/alice-care-voice-reminder.webp"
+  },
+  {
+    "slug": "care-voice-journal",
+    "path": "/learn/care-voice-journal/",
+    "title": "照顧日誌用說的",
+    "description": "口述照護紀錄，整理成看診摘要與問題清單，由醫療人員判斷。",
+    "image": "/media/alice/alice-care-voice-journal.webp"
+  },
+  {
+    "slug": "care-memory-album",
+    "path": "/learn/care-memory-album/",
+    "title": "阿嬤的回憶相簿",
+    "description": "用照片與開放式問題整理回憶，不催促、不替本人補寫。",
+    "image": "/media/alice/alice-care-memory-album.webp"
+  },
+  {
+    "slug": "care-bilingual-cards",
+    "path": "/learn/care-bilingual-cards/",
+    "title": "跟 Siti 說說話",
+    "description": "製作中、英、印尼文照護卡，請熟悉語言的人校對並確認理解。",
+    "image": "/media/alice/alice-care-bilingual-cards.webp"
+  },
+  {
+    "slug": "care-shared-calendar",
+    "path": "/learn/care-shared-calendar/",
+    "title": "全家共用一本行事曆",
+    "description": "整理探訪、復健與領藥安排，分享前確認權限和資訊。",
+    "image": "/media/alice/alice-care-shared-calendar.webp"
+  },
+  {
+    "slug": "fun-zodiac-astrology",
+    "path": "/learn/fun-zodiac-astrology/",
+    "title": "星座說我今天會發財？",
+    "description": "把星座當娛樂，不依占星內容做投資或重大財務決定。",
+    "image": "/media/alice/alice-fun-zodiac-astrology.webp"
+  },
+  {
+    "slug": "fun-iching",
+    "path": "/learn/fun-iching/",
+    "title": "易經卦辭，AI 會背錯？",
+    "description": "核對易經原典版本，把 AI 解說視為文化討論而非預測。",
+    "image": "/media/alice/alice-fun-iching.webp"
+  },
+  {
+    "slug": "fun-name-strokes",
+    "path": "/learn/fun-name-strokes/",
+    "title": "幫孫子取名字",
+    "description": "AI 可提供命名靈感；字義、筆畫與家庭考量由家人核對。",
+    "image": "/media/alice/alice-fun-name-strokes.webp"
+  },
+  {
+    "slug": "fun-tarot-scam",
+    "path": "/learn/fun-tarot-scam/",
+    "title": "塔羅牌與花錢改運",
+    "description": "把塔羅當自我反思，不為恐嚇式改運服務付款。",
+    "image": "/media/alice/alice-fun-tarot-scam.webp"
+  },
+  {
+    "slug": "forest-ears",
+    "path": "/learn/forest-ears/",
+    "title": "森林裡的耳朵",
+    "description": "聲音辨識可提供巡守提醒，仍需人員確認並依安全程序處理。",
+    "image": "/media/alice/alice-forest-ears.webp"
+  },
+  {
+    "slug": "election-video-check",
+    "path": "/learn/election-video-check/",
+    "title": "候選人真的說過這句話嗎？",
+    "description": "看到選舉影片先停、查來源、找官方澄清與可信查核，不急著轉傳。",
+    "image": "/media/alice/alice-election-video-check.webp"
+  },
+  {
+    "slug": "bank-ai-gatekeeper",
+    "path": "/learn/bank-ai-gatekeeper/",
+    "title": "銀行的 AI 守門員",
+    "description": "不出借帳戶、提款卡、密碼或驗證碼；遇到可疑收款要求先向銀行與警方求證。",
+    "image": "/media/alice/alice-bank-ai-gatekeeper.webp"
+  },
+  {
+    "slug": "mind-weather",
+    "path": "/learn/mind-weather/",
+    "title": "心裡的天氣預報：換個角度想",
+    "description": "把自責的念頭寫下來，練習找出更公平的說法；AI 不是心理師。",
+    "image": "/media/alice/alice-mind-weather.webp"
+  },
+  {
+    "slug": "tough-interviewer",
+    "path": "/learn/tough-interviewer/",
+    "title": "最難搞的面試官",
+    "description": "用 AI 模擬面試練習回答，經歷與公司資訊都要自己核實。",
+    "image": "/media/alice/alice-tough-interviewer.webp"
+  },
+  {
+    "slug": "weekly-menu-budget",
+    "path": "/learn/weekly-menu-budget/",
+    "title": "一週菜單，預算三千",
+    "description": "用預算和家庭偏好草擬一週菜單，價格、份量與營養需求需自行確認。",
+    "image": "/media/alice/alice-weekly-menu-budget.webp"
+  },
+  {
+    "slug": "letter-to-younger-self",
+    "path": "/learn/letter-to-younger-self/",
+    "title": "寫一封信給小時候的我",
+    "description": "以溫和書寫整理心情；AI 可協助提問，不是心理師。",
+    "image": "/media/alice/alice-letter-to-younger-self.webp"
+  },
+  {
+    "slug": "ai-privacy-treehole",
+    "path": "/learn/ai-privacy-treehole/",
+    "title": "樹洞真的會保密嗎？",
+    "description": "和 AI 對話前先去除姓名、地址等識別資訊，並查看服務的隱私設定。",
+    "image": "/media/alice/alice-ai-privacy-treehole.webp"
+  },
+  {
+    "slug": "friendship-after-argument",
+    "path": "/learn/friendship-after-argument/",
+    "title": "吵架之後，怎麼開口？",
+    "description": "用「我覺得……因為……」練習表達，最後由自己和朋友面對面溝通。",
+    "image": "/media/alice/alice-friendship-after-argument.webp"
+  },
+  {
+    "slug": "ai-chat-community",
+    "path": "/learn/ai-chat-community/",
+    "title": "每天陪我聊天的 AI",
+    "description": "AI 可以聊天，但不能取代親友、社區活動與真人支持。",
+    "image": "/media/alice/alice-ai-chat-community.webp"
+  },
+  {
+    "slug": "competition-night-calm",
+    "path": "/learn/competition-night-calm/",
+    "title": "比賽前睡不著",
+    "description": "用簡單呼吸和待辦清單整理緊張，睡眠困擾持續時告訴大人。",
+    "image": "/media/alice/alice-competition-night-calm.webp"
+  },
+  {
+    "slug": "journey-west-phone",
+    "path": "/learn/journey-west-phone/",
+    "title": "如果唐三藏有手機",
+    "description": "用公版古典故事當靈感，AI 協助發想，結局由孩子創作。",
+    "image": "/media/alice/alice-journey-west-phone.webp"
+  },
+  {
+    "slug": "write-my-song",
+    "path": "/learn/write-my-song/",
+    "title": "寫一首我的歌",
+    "description": "把自己的故事寫成歌詞草稿，用曲風描述創作，不模仿特定歌手。",
+    "image": "/media/alice/alice-write-my-song.webp"
+  },
+  {
+    "slug": "artist-style-ai",
+    "path": "/learn/artist-style-ai/",
+    "title": "「畫得像某位畫家」可以嗎？",
+    "description": "避免指定在世創作者姓名；用畫面元素和媒材描述自己的創作方向。",
+    "image": "/media/alice/alice-artist-style-ai.webp"
+  },
+  {
+    "slug": "raise-negotiation-rehearsal",
+    "path": "/learn/raise-negotiation-rehearsal/",
+    "title": "加薪談判彩排",
+    "description": "用具體工作成果準備加薪對話，練習清楚表達，不操控對方。",
+    "image": "/media/alice/alice-raise-negotiation-rehearsal.webp"
+  },
+  {
+    "slug": "quit-job-startup",
+    "path": "/learn/quit-job-startup/",
+    "title": "我該辭職創業嗎？",
+    "description": "請 AI 從反方整理風險和待查問題，最後由自己依家庭與財務狀況決定。",
+    "image": "/media/alice/alice-quit-job-startup.webp"
+  },
+  {
+    "slug": "historical-wisdom-panel",
+    "path": "/learn/historical-wisdom-panel/",
+    "title": "古人智囊團",
+    "description": "用歷史人物視角討論選擇，確認名言出處並記得 AI 模擬不是本人發言。",
+    "image": "/media/alice/alice-historical-wisdom-panel.webp"
+  },
+  {
+    "slug": "class-debate-ai",
+    "path": "/learn/class-debate-ai/",
+    "title": "班會辯論賽",
+    "description": "請 AI 同時整理正反理由，練習聆聽與提出有根據的看法。",
+    "image": "/media/alice/alice-class-debate-ai.webp"
+  },
+  {
+    "slug": "bottle-home-workout",
+    "path": "/learn/bottle-home-workout/",
+    "title": "寶特瓶健身房",
+    "description": "用日常物品安排簡單活動，先暖身並依身體狀況調整。",
+    "image": "/media/alice/alice-bottle-home-workout.webp"
+  },
+  {
+    "slug": "rental-contract-reader",
+    "path": "/learn/rental-contract-reader/",
+    "title": "租屋合約看不懂",
+    "description": "請 AI 用白話整理條款與疑問，再對照內政部範本或詢問專業人士。",
+    "image": "/media/alice/alice-rental-contract-reader.webp"
+  },
+  {
+    "slug": "closet-season-sort",
+    "path": "/learn/closet-season-sort/",
+    "title": "衣櫃換季大作戰",
+    "description": "整理衣物去向並用 AI 草擬商品描述，售況和捐贈方式自行確認。",
+    "image": "/media/alice/alice-closet-season-sort.webp"
+  },
+  {
+    "slug": "before-heavy-rain",
+    "path": "/learn/before-heavy-rain/",
+    "title": "大雨來之前",
+    "description": "AI 可整理天氣資訊，防災行動以中央氣象署和地方政府警報為準。",
+    "image": "/media/alice/alice-before-heavy-rain.webp"
+  },
+  {
+    "slug": "whale-sound-patterns",
+    "path": "/learn/whale-sound-patterns/",
+    "title": "鯨魚在說什麼？",
+    "description": "AI 能協助研究者分類鯨魚聲音模式，目前不代表已能翻譯成語言。",
+    "image": "/media/alice/alice-whale-sound-patterns.webp"
+  },
+  {
+    "slug": "plant-leaf-check",
+    "path": "/learn/plant-leaf-check/",
+    "title": "拍一下，就知道葉子生病了",
+    "description": "AI 可協助辨認作物葉片異常，農民仍要請農業專家確認。",
+    "image": "/media/alice/alice-plant-leaf-check.webp"
+  },
+  {
+    "slug": "food-security-map",
+    "path": "/learn/food-security-map/",
+    "title": "地圖上的飢餓警報",
+    "description": "資料地圖可協助看見糧食風險，資源如何分配仍需專業人員確認。",
+    "image": "/media/alice/alice-food-security-map.webp"
+  },
+  {
+    "slug": "village-mobile-screening",
+    "path": "/learn/village-mobile-screening/",
+    "title": "村子裡的手機醫生",
+    "description": "AI 可協助初步篩檢與整理影像，結果仍需醫療人員評估，不能代替診斷。",
+    "image": "/media/alice/alice-village-mobile-screening.webp"
+  },
+  {
+    "slug": "model-un-translation",
+    "path": "/learn/model-un-translation/",
+    "title": "模擬聯合國的翻譯耳機",
+    "description": "AI 協助跨語言溝通，但字面翻譯不一定傳達文化與語氣。",
+    "image": "/media/alice/alice-model-un-translation.webp"
+  },
+  {
+    "slug": "supply-chain-delay",
+    "path": "/learn/supply-chain-delay/",
+    "title": "塞港了，我的麵粉怎麼辦？",
+    "description": "讓 AI 整理物流消息與備案，來源、到貨時間和替代供應都要核實。",
+    "image": "/media/alice/alice-supply-chain-delay.webp"
+  },
+  {
+    "slug": "ai-and-my-job",
+    "path": "/learn/ai-and-my-job/",
+    "title": "AI 會搶走我的工作嗎？",
+    "description": "盤點 AI 可協助的工作與人類經驗，選擇一項技能逐步學習。",
+    "image": "/media/alice/alice-ai-and-my-job.webp"
+  },
+  {
+    "slug": "ai-resource-footprint",
+    "path": "/learn/ai-resource-footprint/",
+    "title": "AI 也會口渴？",
+    "description": "AI 運算會使用電力，資料中心散熱與供電也可能涉及水資源。",
+    "image": "/media/alice/alice-ai-resource-footprint.webp"
+  },
+  {
+    "slug": "disclose-ai-use",
+    "path": "/learn/disclose-ai-use/",
+    "title": "這是 AI 做的，要說嗎？",
+    "description": "交作業、交案子或發布內容前，先看學校、公司與平台的 AI 使用規定。",
+    "image": "/media/alice/alice-disclose-ai-use.webp"
+  },
+  {
+    "slug": "civics-find-ai",
+    "path": "/learn/civics-find-ai/",
+    "title": "家裡藏了幾個 AI？",
+    "description": "從家中常見設備找出 AI，分辨「照固定規則」和「從資料找規律」。",
+    "image": "/media/alice/alice-civics-find-ai.webp"
+  },
+  {
+    "slug": "oasis-golden-wedding-photo",
+    "path": "/learn/oasis-golden-wedding-photo/",
+    "title": "五十年前沒拍的婚紗照",
+    "description": "用生成式影像完成一張金婚紀念照，先取得同意，也保護臉部照片。",
+    "image": "/media/alice/alice-oasis-golden-wedding-photo.webp"
+  },
+  {
+    "slug": "oasis-letter-to-late-spouse",
+    "path": "/learn/oasis-letter-to-late-spouse/",
+    "title": "寫一封信給老伴",
+    "description": "陪伴長輩整理思念，分清 AI 生成的話與逝者真正說過的話。",
+    "image": "/media/alice/alice-oasis-letter-to-late-spouse.webp"
+  },
+  {
+    "slug": "oasis-romance-scam",
+    "path": "/learn/oasis-romance-scam/",
+    "title": "網路上的溫柔醫生",
+    "description": "認識網路交友詐騙的金錢要求警訊，練習先停下來、和家人一起查證。",
+    "image": "/media/alice/alice-oasis-romance-scam.webp"
+  },
+  {
+    "slug": "oasis-life-advice-capsule",
+    "path": "/learn/oasis-life-advice-capsule/",
+    "title": "阿公的人生錦囊",
+    "description": "把阿公親口說的人生建議錄下來，經本人確認後交由家人保管。",
+    "image": "/media/alice/alice-oasis-life-advice-capsule.webp"
+  },
+  {
+    "slug": "oasis-dream-career-photo",
+    "path": "/learn/oasis-dream-career-photo/",
+    "title": "當年沒走的那條路",
+    "description": "用夢想照回顧長輩年輕時的夢想，也看見真實走過的路。",
+    "image": "/media/alice/alice-oasis-dream-career-photo.webp"
+  },
+  {
+    "slug": "oasis-oldies-room",
+    "path": "/learn/oasis-oldies-room/",
+    "title": "點點老歌房",
+    "description": "用語音搜尋老歌，再邀請老朋友一起分享回憶。",
+    "image": "/media/alice/alice-oasis-oldies-room.webp"
+  },
+  {
+    "slug": "oasis-my-melody",
+    "path": "/learn/oasis-my-melody/",
+    "title": "我的專屬旋律",
+    "description": "把心情、地方和樂器變成原創音樂的靈感，再依自己的感覺調整。",
+    "image": "/media/alice/alice-oasis-my-melody.webp"
+  },
+  {
+    "slug": "ai-bias-classroom",
+    "path": "/learn/ai-bias-classroom/",
+    "title": "AI 會替大家一樣回答嗎？",
+    "description": "認識資料偏差，換不同角度提問並核對結果。",
+    "image": "/media/alice/alice-ai-bias-classroom.webp"
+  },
+  {
+    "slug": "classmate-deepfake-check",
+    "path": "/learn/classmate-deepfake-check/",
+    "title": "有人用 AI 假扮同學？",
+    "description": "遇到可疑聲音或影像，先用另一個已知管道確認。",
+    "image": "/media/alice/alice-classmate-deepfake-check.webp"
+  },
+  {
+    "slug": "recommendation-loop",
+    "path": "/learn/recommendation-loop/",
+    "title": "推薦影片一直停不下來",
+    "description": "了解推薦系統會依觀看互動排序，主動設定休息和搜尋選擇。",
+    "image": "/media/alice/alice-recommendation-loop.webp"
+  },
+  {
+    "slug": "ai-homework-credit",
+    "path": "/learn/ai-homework-credit/",
+    "title": "AI 幫我寫作業，算我的嗎？",
+    "description": "遵守老師規則，標出 AI 協助範圍，答案用自己的理解完成。",
+    "image": "/media/alice/alice-ai-homework-credit.webp"
+  },
+  {
+    "slug": "photo-consent-ai",
+    "path": "/learn/photo-consent-ai/",
+    "title": "照片上傳前先問誰？",
+    "description": "取得照片中每個人的同意，留意背景個資與工具隱私。",
+    "image": "/media/alice/alice-photo-consent-ai.webp"
+  },
+  {
+    "slug": "ai-score-fairness",
+    "path": "/learn/ai-score-fairness/",
+    "title": "AI 算出的分數一定對嗎？",
+    "description": "自動評分可能有誤，請求說明並讓老師依作品與標準複核。",
+    "image": "/media/alice/alice-ai-score-fairness.webp"
+  },
+  {
+    "slug": "ai-human-choice",
+    "path": "/learn/ai-human-choice/",
+    "title": "AI 想法不是命令",
+    "description": "AI 可提供選項，涉及安全與重要決定時找大人一起判斷。",
+    "image": "/media/alice/alice-ai-human-choice.webp"
+  },
+  {
+    "slug": "meeting-to-actions",
+    "path": "/learn/meeting-to-actions/",
+    "title": "把會議紀錄變成待辦",
+    "description": "讓 AI 整理決議草稿，逐項由與會者確認責任人與期限。",
+    "image": "/media/alice/alice-meeting-to-actions.webp"
+  },
+  {
+    "slug": "resume-fact-check",
+    "path": "/learn/resume-fact-check/",
+    "title": "履歷要寫得真，不是寫得滿",
+    "description": "用 AI 改寫表達，不虛構技能、成果或工作經歷。",
+    "image": "/media/alice/alice-resume-fact-check.webp"
+  },
+  {
+    "slug": "workplace-data-boundary",
+    "path": "/learn/workplace-data-boundary/",
+    "title": "客戶資料能貼進 AI 嗎？",
+    "description": "輸入前依公司政策分級，去識別化仍需確認工具獲准使用。",
+    "image": "/media/alice/alice-workplace-data-boundary.webp"
+  },
+  {
+    "slug": "ai-hiring-review",
+    "path": "/learn/ai-hiring-review/",
+    "title": "AI 面試評分公平嗎？",
+    "description": "招聘工具需可說明、可複核，決策者要檢查偏差並保留人工判斷。",
+    "image": "/media/alice/alice-ai-hiring-review.webp"
+  },
+  {
+    "slug": "ai-customer-service-escalation",
+    "path": "/learn/ai-customer-service-escalation/",
+    "title": "客服機器人答錯，誰接手？",
+    "description": "設計清楚轉真人流程，重要承諾和例外由人確認。",
+    "image": "/media/alice/alice-ai-customer-service-escalation.webp"
+  },
+  {
+    "slug": "ai-report-reconcile",
+    "path": "/learn/ai-report-reconcile/",
+    "title": "用 AI 做報表，數字先對帳",
+    "description": "核對來源、期間、單位和公式，再讓 AI 協助敘述趨勢。",
+    "image": "/media/alice/alice-ai-report-reconcile.webp"
+  },
+  {
+    "slug": "everyday-story-spark",
+    "path": "/learn/everyday-story-spark/",
+    "title": "把生活小事變成短篇故事",
+    "description": "用真實細節發想虛構故事，改寫成自己的觀察與語氣。",
+    "image": "/media/alice/alice-everyday-story-spark.webp"
+  },
+  {
+    "slug": "photo-to-storyboard",
+    "path": "/learn/photo-to-storyboard/",
+    "title": "一張照片，三種新構圖",
+    "description": "尊重照片權利與肖像同意，用 AI 草擬構圖再自行選擇。",
+    "image": "/media/alice/alice-photo-to-storyboard.webp"
+  },
+  {
+    "slug": "brand-name-check",
+    "path": "/learn/brand-name-check/",
+    "title": "品牌名稱先查再喜歡",
+    "description": "AI 可發想名稱，商標、網域與既有品牌需自行檢索。",
+    "image": "/media/alice/alice-brand-name-check.webp"
+  },
+  {
+    "slug": "creative-devils-advocate",
+    "path": "/learn/creative-devils-advocate/",
+    "title": "卡住時，請 AI 當反方",
+    "description": "用反方問題找盲點，最後由創作者判斷哪些批評有用。",
+    "image": "/media/alice/alice-creative-devils-advocate.webp"
+  },
+  {
+    "slug": "interview-to-article",
+    "path": "/learn/interview-to-article/",
+    "title": "把訪談變成有溫度的文章",
+    "description": "先取得訪談同意，核對引言與脈絡，不讓 AI 補造受訪者說法。",
+    "image": "/media/alice/alice-interview-to-article.webp"
+  },
+  {
+    "slug": "idea-remix-workshop",
+    "path": "/learn/idea-remix-workshop/",
+    "title": "舊點子，長出新企劃",
+    "description": "融合自己的素材與 AI 提案，記錄來源並檢查相似作品。",
+    "image": "/media/alice/alice-idea-remix-workshop.webp"
+  },
+  {
+    "slug": "today-call-a-friend",
+    "path": "/learn/today-call-a-friend/",
+    "title": "今天想找誰說說話？",
+    "description": "用 AI 提醒或草擬問候，真正的陪伴來自真人聯繫。",
+    "image": "/media/alice/alice-today-call-a-friend.webp"
+  },
+  {
+    "slug": "memory-album-my-voice",
+    "path": "/learn/memory-album-my-voice/",
+    "title": "回憶相簿，由我來說故事",
+    "description": "AI 可協助整理本人分享的回憶，照片和故事由本人決定是否保存分享。",
+    "image": "/media/alice/alice-memory-album-my-voice.webp"
+  },
+  {
+    "slug": "voice-message-grandchild",
+    "path": "/learn/voice-message-grandchild/",
+    "title": "給孫子的語音祝福",
+    "description": "錄音前取得同意，文字整理不仿聲、不補上未說過的話。",
+    "image": "/media/alice/alice-voice-message-grandchild.webp"
+  },
+  {
+    "slug": "health-rumor-family-check",
+    "path": "/learn/health-rumor-family-check/",
+    "title": "傳來的養生偏方先查一查",
+    "description": "健康訊息先查官方來源，症狀與治療決定請教醫療人員。",
+    "image": "/media/alice/alice-health-rumor-family-check.webp"
+  },
+  {
+    "slug": "ai-wellbeing-boundary",
+    "path": "/learn/ai-wellbeing-boundary/",
+    "title": "AI 說我不舒服，該聽誰的？",
+    "description": "AI 可協助整理感受，身心困擾由本人與醫療專業人員評估。",
+    "image": "/media/alice/alice-ai-wellbeing-boundary.webp"
+  },
+  {
+    "slug": "gentle-routine-reminder",
+    "path": "/learn/gentle-routine-reminder/",
+    "title": "替重要日子留一個提醒",
+    "description": "用 AI 整理生活提醒時保護帳號隱私，重要行程與藥物依專業指示確認。",
+    "image": "/media/alice/alice-gentle-routine-reminder.webp"
+  }
+]

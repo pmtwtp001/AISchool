@@ -1,4 +1,4 @@
-import { appendFile, readFile } from "fs/promises";
+import { appendFile, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { allModules, ModuleKey, MODULES, RosterExtra, UserRole, UserStatus } from "./types";
 
@@ -44,6 +44,37 @@ async function mergeStoreRoster(rows: RosterRow[]): Promise<RosterRow[]> {
   }
 
   return Array.from(byId.values()).sort((a, b) => a.studentId.localeCompare(b.studentId));
+}
+
+export async function updateLocalRosterPin(studentId: string, pin: string) {
+  if (process.env.STUDENT_ROSTER_CSV_URL?.trim()) return false;
+
+  const raw = await readFile(LOCAL_ROSTER_PATH, "utf8");
+  const lines = raw.replace(/^\uFEFF/, "").split(/\r?\n/);
+  if (lines.length < 2) return false;
+
+  const headers = parseCsvLine(lines[0]);
+  const idIdx = headerIndex(headers, ["studentid", "学号", "学号", "id", "帐号", "账号"]);
+  const pinIdx = headerIndex(headers, ["pin", "密码", "密码", "pass"]);
+  if (idIdx < 0 || pinIdx < 0) return false;
+
+  const id = normalizeStudentId(studentId);
+  let updated = false;
+  const nextLines = [lines[0]];
+  for (const line of lines.slice(1)) {
+    if (!line.trim()) continue;
+    const cells = parseCsvLine(line);
+    if (normalizeStudentId(cells[idIdx] ?? "") === id) {
+      cells[pinIdx] = pin.trim();
+      updated = true;
+    }
+    nextLines.push(cells.join(","));
+  }
+
+  if (!updated) return false;
+  await writeFile(LOCAL_ROSTER_PATH, `${nextLines.join("\n")}\n`, "utf8");
+  invalidateRosterCache();
+  return true;
 }
 
 export async function appendLocalRosterRow(extra: RosterExtra) {

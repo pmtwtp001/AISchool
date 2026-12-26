@@ -20,7 +20,7 @@ export function LoginForm() {
         const result = await signIn("student", {
           studentId: studentId.trim(),
           pin,
-          callbackUrl: "/",
+          callbackUrl: "/student",
           redirect: false,
         });
         setLoading(false);
@@ -28,7 +28,8 @@ export function LoginForm() {
           setError("学号或密码不对，或此账号尚未开通。");
           return;
         }
-        window.location.href = result?.url ?? "/";
+        // 登录一律进学员/后台首页，不沿用可能指向 /ai 的 callback
+        window.location.href = "/";
       }}
     >
       <label className="grid gap-1">

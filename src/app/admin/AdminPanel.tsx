@@ -62,7 +62,8 @@ export function AdminPanel({
       >
         <h2 className="text-xl font-semibold">新增学员账号</h2>
         <p className="mt-2 text-sm text-[#4d6280]">
-          填学号与姓名即可开通；初始密码固定为 <strong>{DEFAULT_STUDENT_PIN}</strong>，学员登录后可自行修改。
+          填学号与姓名即可开通；初始密码为 <strong>{DEFAULT_STUDENT_PIN}</strong>。开通 VIP（试算表
+          vip=yes）后，学员底部「VIP」会进入本站 <strong>/prompts/</strong> 提示词资料库（学院首页/漫画/工具箱导览暂关闭）。
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm">

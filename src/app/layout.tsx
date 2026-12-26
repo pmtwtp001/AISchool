@@ -10,8 +10,8 @@ const noto = Noto_Sans_TC({
 });
 
 export const metadata: Metadata = {
-  title: "Jordan AI 学院｜提示词小卡",
-  description: "Jordan 学员专用提示词工具",
+  title: "CS AI 学院｜提示词小卡",
+  description: "CS 学员专用提示词工具",
 };
 
 export default function RootLayout({

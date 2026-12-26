@@ -25,7 +25,7 @@ export function ChangePasswordForm() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ currentPin, newPin }),
     });
-    const data = (await response.json()) as { ok?: boolean; error?: string };
+    const data = (await response.json()) as { ok?: boolean; error?: string; sheetSynced?: boolean };
     setSaving(false);
     if (!response.ok) {
       setError(data.error ?? "更新失败");

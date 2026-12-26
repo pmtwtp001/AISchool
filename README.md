@@ -1,4 +1,4 @@
-# Jordan AI 學院｜提示詞小卡
+# CS AI 学院｜提示词小卡
 
 學員用 **學號 + 密碼** 登入（不需 Google OAuth）。名單與權限在 **Google 試算表** 管理；「我的資料」等內容存在伺服器 `data/store.json`。
 
@@ -22,7 +22,7 @@ cmd /c "npm.cmd run dev"
 
 | 學號 | 密碼 | 角色 |
 |------|------|------|
-| jordan | admin123 | 管理員 |
+| cs | admin123 | 管理員 |
 | demo | demo123 | 學員（百寶箱關） |
 
 登入後會記住裝置約 30 天，不必每次重打。
@@ -52,6 +52,10 @@ STUDENT_ROSTER_EDIT_URL=https://docs.google.com/spreadsheets/d/試算表ID/edit
 5. 重啟 `npm run dev`。後台可點「打開學員試算表」編輯；改完試算表約 1 分鐘內網站會讀到新名單。
 
 `.env.local` **未設定** `STUDENT_ROSTER_CSV_URL` 時，使用本機 `data/roster.csv`。
+
+## 提示词示范图（勿 push GitHub）
+
+`public/prompt-examples/` 约有 1088 张 webp，**已写入 `.gitignore`，请不要提交到 GitHub**。本机如何准备、部署时要注意什么，见 [`public/prompt-examples/README.md`](public/prompt-examples/README.md)。
 
 ## 本機打包
 

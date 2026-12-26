@@ -15,7 +15,7 @@ export default async function AdminPage() {
       <header className="border-b border-[#d9e2f2] bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <div>
-            <p className="text-lg font-bold">Jordan 后台</p>
+            <p className="text-lg font-bold">CS 后台</p>
             <p className="text-sm text-[#5b7190]">学号：{admin.studentId}</p>
           </div>
           <div className="flex items-center gap-3">

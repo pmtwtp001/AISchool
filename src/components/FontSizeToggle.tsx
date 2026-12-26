@@ -24,7 +24,7 @@ export function FontSizeToggle({
       }`}
     >
       <span className={`text-xs font-medium ${light ? "text-white/85" : "text-[#5b7190]"}`}>
-        字级
+        字体
       </span>
       <div
         className={

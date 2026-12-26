@@ -26,8 +26,11 @@ export async function PATCH(request: Request) {
   }
 
   try {
-    await updateStudentPin(account.studentId, newPin);
-    return NextResponse.json({ ok: true });
+    const result = await updateStudentPin(account.studentId, newPin);
+    return NextResponse.json({
+      ok: true,
+      sheetSynced: result.sheetSynced,
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : "无法更新密码";
     return NextResponse.json({ error: message }, { status: 400 });

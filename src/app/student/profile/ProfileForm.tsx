@@ -56,7 +56,7 @@ export function ProfileForm({
         <span>LINE ID</span>
         <input
           className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
-          placeholder="例如：jordan168"
+          placeholder="例如：cs168"
           value={form.lineId}
           onChange={(event) => setForm({ ...form, lineId: event.target.value })}
         />

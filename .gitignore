@@ -35,8 +35,15 @@ yarn-error.log*
 .env*
 !.env.example
 
-# local student roster
+# local runtime data (profiles, pin overrides)
 /data/*.json
+!/data/prompts.json
+!/data/learn.json
+
+# 提示词示范图（约 1088 张 webp，体积大）— 勿 push GitHub；本机/部署环境自行准备
+# 说明见 public/prompt-examples/README.md
+/public/prompt-examples/*
+!/public/prompt-examples/README.md
 
 # vercel
 .vercel

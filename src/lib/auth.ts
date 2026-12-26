@@ -27,12 +27,29 @@ export const authOptions: AuthOptions = {
         return {
           id: row.studentId,
           name: row.name,
-          email: `${row.studentId}@student.jordan`,
+          email: `${row.studentId}@student.cs`,
         };
       },
     }),
   ],
   callbacks: {
+    async redirect({ url, baseUrl }) {
+      const portalRoots = ["/ai", "/learn", "/prompts", "/resources", "/studio"];
+      let path = url;
+      if (url.startsWith(baseUrl)) {
+        path = url.slice(baseUrl.length) || "/";
+      }
+      if (!path.startsWith("/")) {
+        return `${baseUrl}/student`;
+      }
+      if (portalRoots.some((prefix) => path.startsWith(prefix))) {
+        return `${baseUrl}/student`;
+      }
+      if (path.startsWith("/")) {
+        return `${baseUrl}${path}`;
+      }
+      return `${baseUrl}/student`;
+    },
     async signIn({ user, account }) {
       if (account?.provider !== "student" || !user.id) return false;
       const row = await findRosterRow(user.id);

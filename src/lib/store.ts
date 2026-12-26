@@ -194,7 +194,8 @@ export async function createRosterStudent(input: {
 }
 
 export async function updateStudentPin(studentId: string, newPin: string) {
-  const { invalidateRosterCache, loadRosterRows } = await import("./roster");
+  const { invalidateRosterCache, loadRosterRows, updateLocalRosterPin } = await import("./roster");
+  const { pushPinToGoogleSheet } = await import("./rosterSheetWebhook");
   const id = normalizeStudentId(studentId);
   const pin = newPin.trim();
   if (pin.length < 4) {
@@ -204,6 +205,15 @@ export async function updateStudentPin(studentId: string, newPin: string) {
   const row = await findRosterRow(id);
   if (!row) {
     throw new Error("找不到这名学员");
+  }
+
+  const sheetPush = await pushPinToGoogleSheet(id, pin);
+  if (sheetPush.mode === "webhook" && !sheetPush.ok) {
+    throw new Error(`无法写入 Google 试算表：${sheetPush.error}`);
+  }
+
+  if (sheetPush.mode === "skipped") {
+    await updateLocalRosterPin(id, pin);
   }
 
   const store = normalizeStore(await readStore());
@@ -217,7 +227,10 @@ export async function updateStudentPin(studentId: string, newPin: string) {
   await loadRosterRows(true);
 
   const profile = store.profiles[id] ?? emptyProfile();
-  return rosterToAccount({ ...row, pin }, profile);
+  return {
+    account: rosterToAccount({ ...row, pin }, profile),
+    sheetSynced: sheetPush.mode === "webhook" && sheetPush.ok,
+  };
 }
 
 export async function verifyStudentPin(studentId: string, pin: string) {

@@ -8,7 +8,7 @@ import { OpenAppAfterCopy } from "@/components/AppOpenLinks";
 
 const HOST_ROW = {
   id: "host",
-  title: "Jordan",
+  title: "CS",
   summary: "课程主办单位，产品图和场景图都有",
 };
 
