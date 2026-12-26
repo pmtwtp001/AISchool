@@ -25,12 +25,12 @@ export async function POST(request: Request) {
   };
 
   try {
-    const account = await createRosterStudent({
+    const result = await createRosterStudent({
       studentId: body.studentId ?? "",
       name: body.name ?? "",
       modules: body.modules,
     });
-    return NextResponse.json({ account });
+    return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "无法新增学员";
     return NextResponse.json({ error: message }, { status: 400 });

@@ -127,9 +127,57 @@ export const INDUSTRIES = [
   { id: "event", group: "我提供服务", title: "活动策划" },
 ] as const;
 
+export type InspirationTaskId = "image" | "script" | "opener";
+
+export const INSPIRATION_TASKS = [
+  { id: "image" as const, label: "做图", summary: "开场图画面描述" },
+  { id: "script" as const, label: "写脚本", summary: "15 秒口播稿" },
+  { id: "opener" as const, label: "想开场", summary: "一句吸睛开场" },
+] as const;
+
+export function inspirationTaskPrompt(
+  task: InspirationTaskId,
+  industryTitle: string,
+  product: string,
+  contact: string,
+) {
+  const item = product || "（未填商品或服务）";
+  const reach = contact || "请私讯我";
+  const base = `我在做「${industryTitle}」，今天要介绍的是「${item}」。联络方式可写「${reach}」。`;
+  if (task === "image") {
+    return `${base}\n\n请写一张适合当直式短片开头的「开场图」画面描述：场景、光线、主角或产品怎么摆、镜头距离。字句具体，不要保证疗效或获利。`;
+  }
+  if (task === "script") {
+    return `${base}\n\n请写一段约 15 秒的口播稿：开场 3 秒抓住注意力、中间说明卖点、结尾一句行动呼吁。语气亲切，不要绝对化保证。`;
+  }
+  return `${base}\n\n请写 3 句「开场白」候选（口语、适合对着镜头讲），并各附一句说明为什么有效。不要夸大效果。`;
+}
+
 export function industryPrompt(title: string, product: string, contact: string) {
   return `我在做「${title}」。今天想拍的是「${product}」。请帮我写：1) 一张开场图的画面描述 2) 一段 15 秒口播稿 3) 一句开场白。联络方式可写「${contact || "请私讯我"}」。内容要具体，不要保证效果。`;
 }
+
+/** 灵感库任务适合的 App（复制提示词后打开） */
+export const INSPIRATION_TASK_APP_LINKS: Record<
+  InspirationTaskId,
+  readonly { name: string; href: string }[]
+> = {
+  image: [
+    { name: "Gemini", href: "https://gemini.google.com/chat" },
+    { name: "Meta AI", href: "https://www.meta.ai/" },
+    { name: "Muse", href: "https://muse.ai/chat" },
+  ],
+  script: [
+    { name: "ChatGPT", href: "https://chatgpt.com/" },
+    { name: "Gemini", href: "https://gemini.google.com/chat" },
+    { name: "Muse", href: "https://muse.ai/chat" },
+  ],
+  opener: [
+    { name: "ChatGPT", href: "https://chatgpt.com/" },
+    { name: "Gemini", href: "https://gemini.google.com/chat" },
+    { name: "Google Flow", href: "https://flow.google.com/" },
+  ],
+};
 
 export const TOOLBOX_CARDS: PromptCard[] = [
   {
@@ -161,17 +209,6 @@ export const TOOLBOX_CARDS: PromptCard[] = [
       { key: "what", label: "想改成什么", placeholder: "例如：背景换成干净的浅色墙" },
     ],
     template: "请根据我上传的照片处理。原图是：{{who}}。我想改成：{{what}}。保留本人样貌，不要过度美颜。",
-  },
-  {
-    id: "scam",
-    title: "防诈查证",
-    summary: "诈骗、假影片",
-    fields: [
-      { key: "who", label: "你看到什么讯息", placeholder: "例如：有人说中奖要我先汇款" },
-      { key: "what", label: "你最担心哪一点", placeholder: "例如：对方一直催我保密" },
-    ],
-    template:
-      "请帮我检查这则讯息是否可疑：{{who}}。我担心的是：{{what}}。请列出可疑点、我现在不该做的事，以及可以向谁查证。不要叫我提供密码或验证码。",
   },
   {
     id: "health",

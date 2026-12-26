@@ -182,15 +182,37 @@ export async function createRosterStudent(input: {
     modules,
   };
 
+  const usesGoogleSheet = Boolean(process.env.STUDENT_ROSTER_CSV_URL?.trim());
+  const { pushAddStudentToGoogleSheet } = await import("./rosterSheetWebhook");
+
+  let sheetSynced = false;
+  if (usesGoogleSheet) {
+    const sheetPush = await pushAddStudentToGoogleSheet(extra);
+    if (sheetPush.mode === "skipped") {
+      throw new Error(
+        "已使用 Google 试算表名单，但未设定 STUDENT_ROSTER_WEBHOOK_URL。请部署 scripts/google-sheet-roster-webhook.gs（含 addStudent）并填入 Netlify 环境变量，或直接在试算表新增列。",
+      );
+    }
+    if (!sheetPush.ok) {
+      throw new Error(`无法写入 Google 试算表：${sheetPush.error}`);
+    }
+    sheetSynced = true;
+  } else {
+    await appendLocalRosterRow(extra);
+  }
+
   const store = normalizeStore(await readStore());
   store.rosterExtras![studentId] = extra;
   await writeStore(store);
   invalidateRosterCache();
-  await appendLocalRosterRow(extra);
 
   await loadRosterRows(true);
   const profile = store.profiles[studentId] ?? emptyProfile();
-  return rosterToAccount(extra, profile);
+  const row = (await findRosterRow(studentId)) ?? extra;
+  return {
+    account: rosterToAccount(row, profile),
+    sheetSynced,
+  };
 }
 
 export async function updateStudentPin(studentId: string, newPin: string) {

@@ -1,29 +1,24 @@
 import { normalizeStudentId } from "./roster";
+import { RosterExtra } from "./types";
 
 export type SheetPushResult =
   | { mode: "skipped" }
   | { mode: "webhook"; ok: true }
   | { mode: "webhook"; ok: false; error: string };
 
-/** 透过 Google 试算表 Apps Script Webhook 更新 pin 栏（需先部署脚本）。 */
-export async function pushPinToGoogleSheet(studentId: string, pin: string): Promise<SheetPushResult> {
-  const url = process.env.STUDENT_ROSTER_WEBHOOK_URL?.trim();
-  if (!url) {
-    return { mode: "skipped" };
-  }
+function webhookConfigured() {
+  return Boolean(process.env.STUDENT_ROSTER_WEBHOOK_URL?.trim());
+}
 
+async function postWebhook(body: Record<string, unknown>): Promise<SheetPushResult> {
+  const url = process.env.STUDENT_ROSTER_WEBHOOK_URL!.trim();
   const secret = process.env.STUDENT_ROSTER_WEBHOOK_SECRET?.trim() ?? "";
 
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "updatePin",
-        secret,
-        studentId: normalizeStudentId(studentId),
-        pin: pin.trim(),
-      }),
+      body: JSON.stringify({ ...body, secret }),
       cache: "no-store",
     });
 
@@ -48,4 +43,36 @@ export async function pushPinToGoogleSheet(studentId: string, pin: string): Prom
     const message = error instanceof Error ? error.message : "无法连接试算表 Webhook";
     return { mode: "webhook", ok: false, error: message };
   }
+}
+
+/** 透过 Google 试算表 Apps Script Webhook 更新 pin 栏。 */
+export async function pushPinToGoogleSheet(studentId: string, pin: string): Promise<SheetPushResult> {
+  if (!webhookConfigured()) {
+    return { mode: "skipped" };
+  }
+
+  return postWebhook({
+    action: "updatePin",
+    studentId: normalizeStudentId(studentId),
+    pin: pin.trim(),
+  });
+}
+
+/** 后台新增学员时，追加一行到 Google 试算表。 */
+export async function pushAddStudentToGoogleSheet(student: RosterExtra): Promise<SheetPushResult> {
+  if (!webhookConfigured()) {
+    return { mode: "skipped" };
+  }
+
+  return postWebhook({
+    action: "addStudent",
+    student: {
+      studentId: normalizeStudentId(student.studentId),
+      pin: student.pin.trim(),
+      name: student.name.trim(),
+      role: student.role,
+      status: student.status,
+      modules: student.modules,
+    },
+  });
 }
