@@ -13,7 +13,7 @@ export function InspirationClient({ contact }: { contact: string }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
   const prompt = useMemo(
-    () => (selected ? industryPrompt(selected.title, product || "（未填商品或服務）", contact) : ""),
+    () => (selected ? industryPrompt(selected.title, product || "（未填商品或服务）", contact) : ""),
     [contact, product, selected],
   );
 
@@ -21,13 +21,13 @@ export function InspirationClient({ contact }: { contact: string }) {
     if (prompt.trim()) writePromptDraft(prompt);
   }, [prompt]);
 
-  const groups = ["我賣東西", "我提供服務"] as const;
+  const groups = ["我卖东西", "我提供服务"] as const;
 
   return (
     <div className="grid gap-5">
       <section>
-        <h1 className="text-4xl font-bold">產業靈感庫</h1>
-        <p className="mt-3 text-[#4d6280]">想不到怎麼拍，就先選產業，再寫今天要介紹的商品或服務。</p>
+        <h1 className="text-4xl font-bold">产业灵感库</h1>
+        <p className="mt-3 text-[#4d6280]">想不到怎么拍，就先选产业，再写今天要介绍的商品或服务。</p>
       </section>
       {groups.map((group) => (
         <section key={group}>
@@ -55,10 +55,10 @@ export function InspirationClient({ contact }: { contact: string }) {
         <section className="rounded-3xl border border-[#d9e2f2] bg-white p-5">
           <h2 className="text-2xl font-semibold">{selected.title}</h2>
           <label className="mt-4 grid gap-1">
-            <span>今天要拍的商品或服務</span>
+            <span>今天要拍的商品或服务</span>
             <input
               className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
-              placeholder="例如：草莓蛋糕、到府清潔"
+              placeholder="例如：草莓蛋糕、到府清洁"
               value={product}
               onChange={(event) => setProduct(event.target.value)}
             />
@@ -70,7 +70,7 @@ export function InspirationClient({ contact }: { contact: string }) {
               setCopyError("");
               const ok = await copyText(prompt);
               if (!ok) {
-                setCopyError("複製失敗，請長按上方文字手動複製。");
+                setCopyError("复制失败，请长按上方文字手动复制。");
                 return;
               }
               setCopied(true);
@@ -78,7 +78,7 @@ export function InspirationClient({ contact }: { contact: string }) {
             }}
             type="button"
           >
-            {copied ? "已複製" : "複製提示詞"}
+            {copied ? "已复制" : "复制提示词"}
           </button>
           {copyError ? <p className="mt-2 text-sm text-[#b42318]">{copyError}</p> : null}
           <div className="mt-3">

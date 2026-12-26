@@ -24,8 +24,8 @@ export function ToolbarAppLinks({ dark = false }: { dark?: boolean }) {
     const copied = await copyDraftThenOpen(href);
     setHint(
       copied
-        ? `已複製提示詞，正在打開 ${name}。請在 App 裡長按貼上。`
-        : `已打開 ${name}。請先完成下方選項，再按一次就會自動複製提示詞。`,
+        ? `已复制提示词，正在打开 ${name}。请在 App 里长按贴上。`
+        : `已打开 ${name}。请先完成下方选项，再按一次就会自动复制提示词。`,
     );
     window.setTimeout(() => setHint(""), 3200);
   }
@@ -60,8 +60,8 @@ export function OpenAppAfterCopy() {
     const copied = await copyDraftThenOpen(href);
     setHint(
       copied
-        ? `已複製提示詞，正在打開 ${name}。`
-        : `已打開 ${name}。若還沒複製，請先按「複製提示詞」。`,
+        ? `已复制提示词，正在打开 ${name}。`
+        : `已打开 ${name}。若还没复制，请先按「复制提示词」。`,
     );
     window.setTimeout(() => setHint(""), 3200);
   }

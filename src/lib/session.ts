@@ -8,6 +8,7 @@ const MODULE_HREF: Record<ModuleKey, string> = {
   home: "/student",
   inspiration: "/student/inspiration",
   toolbox: "/student/toolbox",
+  vip: "/student/vip",
   profile: "/student/profile",
 };
 

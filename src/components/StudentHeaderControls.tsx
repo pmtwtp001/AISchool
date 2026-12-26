@@ -34,7 +34,7 @@ export function StudentHeaderControls({
         body: JSON.stringify({ fontSize: next }),
       });
     } catch {
-      /* 線上主機可能無法寫入 store；本機已套用字級 */
+      /* 线上主机可能无法写入 store；本机已套用字级 */
     }
   }
 

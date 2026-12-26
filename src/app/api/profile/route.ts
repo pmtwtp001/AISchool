@@ -6,7 +6,7 @@ import { FontSize } from "@/lib/types";
 export async function PATCH(request: Request) {
   const account = await getCurrentAccount();
   if (!account) {
-    return NextResponse.json({ error: "沒有權限" }, { status: 401 });
+    return NextResponse.json({ error: "没有权限" }, { status: 401 });
   }
   const body = (await request.json()) as {
     displayName?: string;
@@ -20,7 +20,7 @@ export async function PATCH(request: Request) {
     body.lineId === undefined &&
     body.phone === undefined;
   if (!fontSizeOnly && !canUseModule(account, "profile")) {
-    return NextResponse.json({ error: "沒有權限" }, { status: 401 });
+    return NextResponse.json({ error: "没有权限" }, { status: 401 });
   }
   const saved = await saveProfile(account.studentId, body);
   return NextResponse.json({ profile: saved.profile });

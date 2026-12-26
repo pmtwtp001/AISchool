@@ -1,6 +1,6 @@
-import { readFile } from "fs/promises";
+import { appendFile, readFile } from "fs/promises";
 import path from "path";
-import { allModules, ModuleKey, MODULES, UserRole, UserStatus } from "./types";
+import { allModules, ModuleKey, MODULES, RosterExtra, UserRole, UserStatus } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const LOCAL_ROSTER_PATH = path.join(DATA_DIR, "roster.csv");
@@ -17,6 +17,52 @@ export type RosterRow = {
 
 let cache: { loadedAt: number; rows: RosterRow[] } | null = null;
 
+export function invalidateRosterCache() {
+  cache = null;
+}
+
+function boolCsv(value: boolean) {
+  return value ? "yes" : "no";
+}
+
+async function mergeStoreRoster(rows: RosterRow[]): Promise<RosterRow[]> {
+  const { readStore } = await import("./store");
+  const store = await readStore();
+  const byId = new Map(rows.map((row) => [row.studentId, { ...row }]));
+
+  for (const extra of Object.values(store.rosterExtras ?? {})) {
+    if (!byId.has(extra.studentId)) {
+      byId.set(extra.studentId, { ...extra });
+    }
+  }
+
+  for (const [studentId, pin] of Object.entries(store.pinOverrides ?? {})) {
+    const row = byId.get(studentId);
+    if (row) {
+      byId.set(studentId, { ...row, pin });
+    }
+  }
+
+  return Array.from(byId.values()).sort((a, b) => a.studentId.localeCompare(b.studentId));
+}
+
+export async function appendLocalRosterRow(extra: RosterExtra) {
+  if (process.env.STUDENT_ROSTER_CSV_URL?.trim()) return;
+  const line = [
+    extra.studentId,
+    extra.pin,
+    extra.name,
+    extra.role,
+    extra.status,
+    boolCsv(extra.modules.home),
+    boolCsv(extra.modules.inspiration),
+    boolCsv(extra.modules.toolbox),
+    boolCsv(extra.modules.vip),
+    boolCsv(extra.modules.profile),
+  ].join(",");
+  await appendFile(LOCAL_ROSTER_PATH, `\n${line}`, "utf8");
+}
+
 export function normalizeStudentId(value: string) {
   return value.trim().toLowerCase();
 }
@@ -24,8 +70,8 @@ export function normalizeStudentId(value: string) {
 function parseBool(value: string, defaultValue = false) {
   const item = value.trim().toLowerCase();
   if (!item) return defaultValue;
-  if (["y", "yes", "1", "true", "是", "開", "on"].includes(item)) return true;
-  if (["n", "no", "0", "false", "否", "關", "off"].includes(item)) return false;
+  if (["y", "yes", "1", "true", "是", "开", "on"].includes(item)) return true;
+  if (["n", "no", "0", "false", "否", "关", "off"].includes(item)) return false;
   return defaultValue;
 }
 
@@ -73,20 +119,21 @@ function parseRosterCsv(raw: string): RosterRow[] {
   if (lines.length < 2) return [];
 
   const headers = parseCsvLine(lines[0]);
-  const idIdx = headerIndex(headers, ["studentid", "学号", "學號", "id", "帳號", "账号"]);
-  const pinIdx = headerIndex(headers, ["pin", "密碼", "密码", "pass"]);
-  const nameIdx = headerIndex(headers, ["name", "姓名", "名稱", "名称"]);
+  const idIdx = headerIndex(headers, ["studentid", "学号", "学号", "id", "帐号", "账号"]);
+  const pinIdx = headerIndex(headers, ["pin", "密码", "密码", "pass"]);
+  const nameIdx = headerIndex(headers, ["name", "姓名", "名称", "名称"]);
   const roleIdx = headerIndex(headers, ["role", "角色"]);
-  const statusIdx = headerIndex(headers, ["status", "狀態", "状态"]);
+  const statusIdx = headerIndex(headers, ["status", "状态", "状态"]);
   const moduleIdx: Record<ModuleKey, number> = {
-    home: headerIndex(headers, ["home", "首頁", "首页"]),
-    inspiration: headerIndex(headers, ["inspiration", "靈感庫", "灵感库"]),
-    toolbox: headerIndex(headers, ["toolbox", "百寶箱", "百宝箱"]),
-    profile: headerIndex(headers, ["profile", "我的資料", "我的资料", "資料"]),
+    home: headerIndex(headers, ["home", "首页", "首页"]),
+    inspiration: headerIndex(headers, ["inspiration", "灵感库", "灵感库"]),
+    toolbox: headerIndex(headers, ["toolbox", "百宝箱", "百宝箱"]),
+    vip: headerIndex(headers, ["vip", "VIP"]),
+    profile: headerIndex(headers, ["profile", "我的资料", "我的资料", "资料"]),
   };
 
   if (idIdx < 0 || pinIdx < 0) {
-    throw new Error("名單 CSV 需要 studentId 與 pin 欄位");
+    throw new Error("名单 CSV 需要 studentId 与 pin 列");
   }
 
   const rows: RosterRow[] = [];
@@ -130,7 +177,7 @@ async function loadRosterCsvRaw(): Promise<string> {
   if (url) {
     const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
-      throw new Error(`讀取名單失敗（${response.status}）`);
+      throw new Error(`读取名单失败（${response.status}）`);
     }
     return response.text();
   }
@@ -142,7 +189,8 @@ export async function loadRosterRows(force = false): Promise<RosterRow[]> {
     return cache.rows;
   }
   const raw = await loadRosterCsvRaw();
-  const rows = parseRosterCsv(raw);
+  const parsed = parseRosterCsv(raw);
+  const rows = await mergeStoreRoster(parsed);
   cache = { loadedAt: Date.now(), rows };
   return rows;
 }

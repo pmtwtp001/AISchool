@@ -1,4 +1,4 @@
-export const MODULES = ["home", "inspiration", "toolbox", "profile"] as const;
+export const MODULES = ["home", "inspiration", "toolbox", "vip", "profile"] as const;
 
 export type ModuleKey = (typeof MODULES)[number];
 
@@ -32,15 +32,29 @@ export type ProfileRecord = StudentProfile & {
   updatedAt?: string;
 };
 
-export type StoreData = {
-  profiles: Record<string, ProfileRecord>;
+export type RosterExtra = {
+  studentId: string;
+  pin: string;
+  name: string;
+  role: UserRole;
+  status: UserStatus;
+  modules: ModuleAccess;
 };
 
+export type StoreData = {
+  profiles: Record<string, ProfileRecord>;
+  rosterExtras?: Record<string, RosterExtra>;
+  pinOverrides?: Record<string, string>;
+};
+
+export const DEFAULT_STUDENT_PIN = "123456";
+
 export const MODULE_LABELS: Record<ModuleKey, string> = {
-  home: "首頁",
-  inspiration: "靈感庫",
-  toolbox: "百寶箱",
-  profile: "我的資料",
+  home: "首页",
+  inspiration: "灵感库",
+  toolbox: "百宝箱",
+  vip: "VIP",
+  profile: "我的资料",
 };
 
 export function allModules(enabled = true): ModuleAccess {
@@ -48,6 +62,7 @@ export function allModules(enabled = true): ModuleAccess {
     home: enabled,
     inspiration: enabled,
     toolbox: enabled,
+    vip: enabled,
     profile: enabled,
   };
 }

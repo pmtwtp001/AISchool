@@ -3,9 +3,13 @@ import path from "path";
 import { findRosterRow, normalizeStudentId, RosterRow } from "./roster";
 import {
   Account,
+  DEFAULT_STUDENT_PIN,
+  ModuleAccess,
   ModuleKey,
+  RosterExtra,
   StoreData,
   StudentProfile,
+  allModules,
   emptyProfile,
 } from "./types";
 
@@ -13,7 +17,15 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 
 function emptyStore(): StoreData {
-  return { profiles: {} };
+  return { profiles: {}, rosterExtras: {}, pinOverrides: {} };
+}
+
+function normalizeStore(data: StoreData): StoreData {
+  return {
+    profiles: data.profiles ?? {},
+    rosterExtras: data.rosterExtras ?? {},
+    pinOverrides: data.pinOverrides ?? {},
+  };
 }
 
 async function ensureStore() {
@@ -32,7 +44,7 @@ async function ensureStore() {
 function migrateLegacyStore(parsed: unknown): StoreData {
   if (!parsed || typeof parsed !== "object") return emptyStore();
   if ("profiles" in parsed && typeof (parsed as StoreData).profiles === "object") {
-    return parsed as StoreData;
+    return normalizeStore(parsed as StoreData);
   }
   const legacy = parsed as { accounts?: Array<{ email: string; profile?: StudentProfile }> };
   const profiles: StoreData["profiles"] = {};
@@ -46,7 +58,7 @@ function migrateLegacyStore(parsed: unknown): StoreData {
       updatedAt: new Date().toISOString(),
     };
   }
-  return { profiles };
+  return { profiles, rosterExtras: {}, pinOverrides: {} };
 }
 
 export async function readStore(): Promise<StoreData> {
@@ -113,7 +125,7 @@ export async function listAccounts(): Promise<Account[]> {
 export async function saveProfile(studentId: string, profile: Partial<StudentProfile>) {
   const row = await findRosterRow(studentId);
   if (!row) {
-    throw new Error("找不到這個學員");
+    throw new Error("找不到这名学员");
   }
   const store = await readStore();
   const key = normalizeStudentId(studentId);
@@ -132,4 +144,84 @@ export function canUseModule(account: Account, moduleKey: ModuleKey) {
   if (account.status !== "active") return false;
   if (account.role === "admin") return true;
   return Boolean(account.modules[moduleKey]);
+}
+
+export async function createRosterStudent(input: {
+  studentId: string;
+  name: string;
+  modules?: Partial<ModuleAccess>;
+}) {
+  const { invalidateRosterCache, loadRosterRows, appendLocalRosterRow } = await import("./roster");
+  const studentId = normalizeStudentId(input.studentId);
+  const name = input.name.trim();
+  if (!studentId || !name) {
+    throw new Error("请填写学号与姓名");
+  }
+  if (!/^[a-z0-9._-]+$/.test(studentId)) {
+    throw new Error("学号请用小写英文、数字或 . _ -");
+  }
+
+  await loadRosterRows(true);
+  const existing = await findRosterRow(studentId);
+  if (existing) {
+    throw new Error("这个学号已经存在");
+  }
+
+  const modules: ModuleAccess = {
+    ...allModules(true),
+    vip: false,
+    ...input.modules,
+  };
+
+  const extra: RosterExtra = {
+    studentId,
+    pin: DEFAULT_STUDENT_PIN,
+    name,
+    role: "student",
+    status: "active",
+    modules,
+  };
+
+  const store = normalizeStore(await readStore());
+  store.rosterExtras![studentId] = extra;
+  await writeStore(store);
+  invalidateRosterCache();
+  await appendLocalRosterRow(extra);
+
+  await loadRosterRows(true);
+  const profile = store.profiles[studentId] ?? emptyProfile();
+  return rosterToAccount(extra, profile);
+}
+
+export async function updateStudentPin(studentId: string, newPin: string) {
+  const { invalidateRosterCache, loadRosterRows } = await import("./roster");
+  const id = normalizeStudentId(studentId);
+  const pin = newPin.trim();
+  if (pin.length < 4) {
+    throw new Error("新密码至少 4 个字符");
+  }
+
+  const row = await findRosterRow(id);
+  if (!row) {
+    throw new Error("找不到这名学员");
+  }
+
+  const store = normalizeStore(await readStore());
+  if (store.rosterExtras?.[id]) {
+    store.rosterExtras[id] = { ...store.rosterExtras[id], pin };
+  } else {
+    store.pinOverrides![id] = pin;
+  }
+  await writeStore(store);
+  invalidateRosterCache();
+  await loadRosterRows(true);
+
+  const profile = store.profiles[id] ?? emptyProfile();
+  return rosterToAccount({ ...row, pin }, profile);
+}
+
+export async function verifyStudentPin(studentId: string, pin: string) {
+  const row = await findRosterRow(studentId);
+  if (!row) return false;
+  return row.pin === pin.trim();
 }

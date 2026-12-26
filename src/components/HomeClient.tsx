@@ -9,7 +9,7 @@ import { OpenAppAfterCopy } from "@/components/AppOpenLinks";
 import { IndustrySpriteIcon } from "@/components/IndustrySpriteIcon";
 
 import { readPromptDraft, writePromptDraft } from "@/lib/promptDraft";
-const PRACTICE_TEXT = "這是一段練習用文字。請在 AI 工具裡長按貼上，確認有貼上再刪掉也可以。";
+const PRACTICE_TEXT = "这是一段练习用文字。请在 AI 工具里长按贴上，确认有贴上再删掉也可以。";
 
 export function HomeClient() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export function HomeClient() {
   async function practicePaste() {
     const ok = await copyText(PRACTICE_TEXT);
     if (ok) writePromptDraft(PRACTICE_TEXT);
-    setPracticeHint(ok ? "已複製練習文字，請按上方 Meta AI 等按鈕打開 App 試著貼上。" : "複製失敗，請長按選取後手動複製。");
+    setPracticeHint(ok ? "已复制练习文字，请按上方 Meta AI 等按钮打开 App 试着贴上。" : "复制失败，请长按选取后手动复制。");
   }
 
   if (active) {
@@ -54,7 +54,7 @@ export function HomeClient() {
                 onClick={() => setActiveId(null)}
                 type="button"
               >
-                🏠 首頁
+                🏠 首页
               </button>
             </nav>
             <PromptBuilder card={active} onPromptChange={saveDraft} />
@@ -100,9 +100,9 @@ function HomeHub({
           做自己的影片
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#c5d4f5]">
-          點一點、填兩格，
+          点一点、填两格，
           <br />
-          貼到 App 就做好。
+          贴到 App 就做好。
         </p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -115,13 +115,13 @@ function HomeHub({
           onClick={onPracticePaste}
           type="button"
         >
-          第一次用？先練習貼上
+          第一次用？先练习贴上
         </button>
-        <p className="mt-4 text-center text-sm text-[#7aa3ff]">往下滑，還有 ⌵</p>
+        <p className="mt-4 text-center text-sm text-[#7aa3ff]">往下滑，还有 ⌵</p>
       </section>
 
-      <Section title="製作影片" cards={videoCards} onPick={onPick} />
-      <Section title="製作圖片" cards={imageCards} onPick={onPick} />
+      <Section title="制作影片" cards={videoCards} onPick={onPick} />
+      <Section title="制作图片" cards={imageCards} onPick={onPick} />
 
       <OpenAppAfterCopy />
 
@@ -131,12 +131,12 @@ function HomeHub({
           onClick={onResume}
           type="button"
         >
-          做到一半不見了？貼回來接著做
+          做到一半不见了？贴回来接着做
         </button>
       ) : null}
 
       <p className="text-sm leading-6 text-[#5b7190]">
-        畫面是示意圖。本站只幫你準備文字，不會收你的照片，也不會替你付款。AI 會出錯，傳出去前請再看一次。
+        画面是示意图。本站只帮你准备文字，不会收你的照片，也不会替你付款。AI 会出错，传出去前请再看一次。
       </p>
     </div>
   );

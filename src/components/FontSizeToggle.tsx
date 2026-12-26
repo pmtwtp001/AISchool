@@ -3,7 +3,7 @@
 import { FontSize } from "@/lib/types";
 
 const OPTIONS: Array<{ value: FontSize; label: string }> = [
-  { value: "standard", label: "標準" },
+  { value: "standard", label: "标准" },
   { value: "large", label: "大" },
   { value: "xlarge", label: "特大" },
 ];
@@ -24,7 +24,7 @@ export function FontSizeToggle({
       }`}
     >
       <span className={`text-xs font-medium ${light ? "text-white/85" : "text-[#5b7190]"}`}>
-        字級
+        字级
       </span>
       <div
         className={

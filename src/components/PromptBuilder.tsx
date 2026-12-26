@@ -25,7 +25,7 @@ export function PromptBuilder({
     setCopyError("");
     const ok = await copyText(prompt);
     if (!ok) {
-      setCopyError("複製失敗，請長按上方文字手動複製。");
+      setCopyError("复制失败，请长按上方文字手动复制。");
       return;
     }
     setCopied(true);
@@ -59,7 +59,7 @@ export function PromptBuilder({
         onClick={copyPrompt}
         type="button"
       >
-        {copied ? "已複製" : "複製提示詞"}
+        {copied ? "已复制" : "复制提示词"}
       </button>
       {copyError ? <p className="mt-2 text-sm text-[#b42318]">{copyError}</p> : null}
       <div className="mt-4">

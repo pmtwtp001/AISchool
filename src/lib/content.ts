@@ -11,9 +11,9 @@ export type PromptCard = {
   hubSection?: "video" | "image";
   hubFeatured?: boolean;
   hubCta?: string;
-  /** 首頁卡片縮圖（public 路徑） */
+  /** 首页卡片缩图（public 路径） */
   hubThumb?: string;
-  /** 或沿用產業雪碧圖某一格 */
+  /** 或沿用产业雪碧图某一格 */
   hubSpriteIndustryId?: string;
   fields: PromptField[];
   template: string;
@@ -23,82 +23,82 @@ export const HOME_CARDS: PromptCard[] = [
   {
     id: "video-10",
     title: "10 秒影片",
-    summary: "第一次做，選這個",
+    summary: "第一次做，选这个",
     hubSection: "video",
     hubFeatured: true,
-    hubCta: "開始 >",
+    hubCta: "开始 >",
     hubThumb: "/assets/home-cards/hub-card-video-10.jpg",
     fields: [
-      { key: "who", label: "畫面裡是誰", placeholder: "例如：我自己、店裡的店員" },
-      { key: "what", label: "這 10 秒要講什麼", placeholder: "例如：今天現烤出爐" },
+      { key: "who", label: "画面里是谁", placeholder: "例如：我自己、店里的店员" },
+      { key: "what", label: "这 10 秒要讲什么", placeholder: "例如：今天现烤出炉" },
     ],
     template:
-      "請做一支 10 秒直式短片。主角是「{{who}}」。重點是「{{what}}」。鏡頭穩定、光線自然、字幕清楚。不要誇大療效或保證獲利。",
+      "请做一支 10 秒直式短片。主角是「{{who}}」。重点是「{{what}}」。镜头稳定、光线自然、字幕清楚。不要夸大疗效或保证获利。",
   },
   {
     id: "host-video",
-    title: "主辦單位影片",
-    summary: "課程主辦單位，圖都準備好了",
+    title: "主办单位影片",
+    summary: "课程主办单位，图都准备好了",
     hubSection: "video",
     hubThumb: "/assets/home-cards/hub-card-host.jpg",
     fields: [
-      { key: "who", label: "這次要介紹什麼", placeholder: "例如：本期工作坊主題" },
-      { key: "what", label: "想讓學員記住的一句話", placeholder: "例如：跟著步驟做，今天就能完成" },
+      { key: "who", label: "这次要介绍什么", placeholder: "例如：本期工作坊主题" },
+      { key: "what", label: "想让学员记住的一句话", placeholder: "例如：跟着步骤做，今天就能完成" },
     ],
     template:
-      "請用已準備好的主辦單位產品圖與場景圖，做一支課程宣傳短片。主題是「{{who}}」。結尾字幕或口播記住：「{{what}}」。畫面穩定、字清楚，不要誇大療效或保證獲利。",
+      "请用已准备好的主办单位产品图与场景图，做一支课程宣传短片。主题是「{{who}}」。结尾字幕或口播记住：「{{what}}」。画面稳定、字清楚，不要夸大疗效或保证获利。",
   },
   {
     id: "video-30",
     title: "30 秒影片",
-    summary: "介紹得更清楚",
+    summary: "介绍得更清楚",
     hubSection: "video",
     hubThumb: "/assets/home-cards/hub-card-video-30.jpg",
     fields: [
-      { key: "who", label: "要介紹誰或什麼", placeholder: "例如：小安工作室" },
-      { key: "what", label: "觀眾聽完要記住什麼", placeholder: "例如：週末可預約體驗課" },
+      { key: "who", label: "要介绍谁或什么", placeholder: "例如：小安工作室" },
+      { key: "what", label: "观众听完要记住什么", placeholder: "例如：周末可预约体验课" },
     ],
     template:
-      "請做一支 30 秒直式介紹影片。主題是「{{who}}」。結尾讓人記住「{{what}}」。分成開場、說明、行動呼籲三段。語氣親切，不要使用絕對化保證。",
+      "请做一支 30 秒直式介绍影片。主题是「{{who}}」。结尾让人记住「{{what}}」。分成开场、说明、行动呼吁三段。语气亲切，不要使用绝对化保证。",
   },
   {
     id: "card",
-    title: "節日賀卡",
-    summary: "8 種卡片",
+    title: "节日贺卡",
+    summary: "8 种卡片",
     hubSection: "video",
     hubThumb: "/assets/home-cards/hub-card-festival.jpg",
     fields: [
-      { key: "who", label: "要送給誰", placeholder: "例如：媽媽、老客戶" },
-      { key: "what", label: "想說的一句話", placeholder: "例如：謝謝你一直照顧我們" },
+      { key: "who", label: "要送给谁", placeholder: "例如：妈妈、老客户" },
+      { key: "what", label: "想说的一句话", placeholder: "例如：谢谢你一直照顾我们" },
     ],
     template:
-      "請做一張溫暖的節日賀卡圖。送給「{{who}}」。卡片上的話是「{{what}}」。字要大、好讀，背景簡潔。",
+      "请做一张温暖的节日贺卡图。送给「{{who}}」。卡片上的话是「{{what}}」。字要大、好读，背景简洁。",
   },
   {
     id: "portrait",
-    title: "人物三視圖",
+    title: "人物三视图",
     summary: "做一次，每支影片都能用",
     hubSection: "image",
     hubThumb: "/assets/home-cards/hub-card-portrait.jpg",
     fields: [
-      { key: "who", label: "這個人的特徵", placeholder: "例如：短髮、戴眼鏡、穿白襯衫" },
-      { key: "what", label: "要保持的感覺", placeholder: "例如：親切、乾淨、專業" },
+      { key: "who", label: "这个人的特征", placeholder: "例如：短发、戴眼镜、穿白衬衫" },
+      { key: "what", label: "要保持的感觉", placeholder: "例如：亲切、干净、专业" },
     ],
     template:
-      "請根據我提供的照片，做同一人的正面、側面、背面三視圖。特徵：{{who}}。整體感覺：{{what}}。五官與服裝保持一致。",
+      "请根据我提供的照片，做同一人的正面、侧面、背面三视图。特征：{{who}}。整体感觉：{{what}}。五官与服装保持一致。",
   },
   {
     id: "product",
-    title: "產品三視圖、場景圖、首幀圖",
-    summary: "選產業，照順序做",
+    title: "产品三视图、场景图、首帧图",
+    summary: "选产业，照顺序做",
     hubSection: "image",
     hubThumb: "/assets/home-cards/hub-card-product.jpg",
     fields: [
-      { key: "who", label: "產品名稱與外觀", placeholder: "例如：白色馬克杯，杯身有藍色線條" },
-      { key: "what", label: "要放在什麼場景", placeholder: "例如：早晨窗邊的木桌" },
+      { key: "who", label: "产品名称与外观", placeholder: "例如：白色马克杯，杯身有蓝色线条" },
+      { key: "what", label: "要放在什么场景", placeholder: "例如：早晨窗边的木桌" },
     ],
     template:
-      "請先做「{{who}}」的正面、側面、背面產品圖，再做一張放在「{{what}}」的場景圖，最後給一張可當影片開頭的首幀。產品外觀前後一致。",
+      "请先做「{{who}}」的正面、侧面、背面产品图，再做一张放在「{{what}}」的场景图，最后给一张可当影片开头的首帧。产品外观前后一致。",
   },
 ];
 
@@ -107,102 +107,102 @@ export function getHomeCard(id: string) {
 }
 
 export const INDUSTRIES = [
-  { id: "food", group: "我賣東西", title: "美食飲品" },
-  { id: "farm", group: "我賣東西", title: "農產品" },
-  { id: "home", group: "我賣東西", title: "居家用品" },
-  { id: "beauty", group: "我賣東西", title: "美妝保養" },
-  { id: "health", group: "我賣東西", title: "健康日常" },
-  { id: "fashion", group: "我賣東西", title: "服飾配件" },
-  { id: "handmade", group: "我賣東西", title: "手作禮品" },
-  { id: "tech", group: "我賣東西", title: "科技家電" },
-  { id: "pet", group: "我賣東西", title: "寵物用品" },
-  { id: "course", group: "我提供服務", title: "課程教學" },
-  { id: "local", group: "我提供服務", title: "在地服務" },
-  { id: "space", group: "我提供服務", title: "房屋空間" },
-  { id: "travel", group: "我提供服務", title: "旅遊體驗" },
-  { id: "consult", group: "我提供服務", title: "專業諮詢" },
-  { id: "salon", group: "我提供服務", title: "美髮美容" },
-  { id: "car", group: "我提供服務", title: "汽車保養" },
-  { id: "sport", group: "我提供服務", title: "運動健身" },
-  { id: "event", group: "我提供服務", title: "活動策劃" },
+  { id: "food", group: "我卖东西", title: "美食饮品" },
+  { id: "farm", group: "我卖东西", title: "农产品" },
+  { id: "home", group: "我卖东西", title: "居家用品" },
+  { id: "beauty", group: "我卖东西", title: "美妆保养" },
+  { id: "health", group: "我卖东西", title: "健康日常" },
+  { id: "fashion", group: "我卖东西", title: "服饰配件" },
+  { id: "handmade", group: "我卖东西", title: "手作礼品" },
+  { id: "tech", group: "我卖东西", title: "科技家电" },
+  { id: "pet", group: "我卖东西", title: "宠物用品" },
+  { id: "course", group: "我提供服务", title: "课程教学" },
+  { id: "local", group: "我提供服务", title: "在地服务" },
+  { id: "space", group: "我提供服务", title: "房屋空间" },
+  { id: "travel", group: "我提供服务", title: "旅游体验" },
+  { id: "consult", group: "我提供服务", title: "专业咨询" },
+  { id: "salon", group: "我提供服务", title: "美发美容" },
+  { id: "car", group: "我提供服务", title: "汽车保养" },
+  { id: "sport", group: "我提供服务", title: "运动健身" },
+  { id: "event", group: "我提供服务", title: "活动策划" },
 ] as const;
 
 export function industryPrompt(title: string, product: string, contact: string) {
-  return `我在做「${title}」。今天想拍的是「${product}」。請幫我寫：1) 一張開場圖的畫面描述 2) 一段 15 秒口播稿 3) 一句開場白。聯絡方式可寫「${contact || "請私訊我"}」。內容要具體，不要保證效果。`;
+  return `我在做「${title}」。今天想拍的是「${product}」。请帮我写：1) 一张开场图的画面描述 2) 一段 15 秒口播稿 3) 一句开场白。联络方式可写「${contact || "请私讯我"}」。内容要具体，不要保证效果。`;
 }
 
 export const TOOLBOX_CARDS: PromptCard[] = [
   {
     id: "hello",
-    title: "剛開始用",
-    summary: "打招呼、查資料",
+    title: "刚开始用",
+    summary: "打招呼、查资料",
     fields: [
-      { key: "who", label: "你想問什麼", placeholder: "例如：用白話解釋什麼是提示詞" },
-      { key: "what", label: "希望怎麼回答", placeholder: "例如：三句話、舉一個例子" },
+      { key: "who", label: "你想问什么", placeholder: "例如：用白话解释什么是提示词" },
+      { key: "what", label: "希望怎么回答", placeholder: "例如：三句话、举一个例子" },
     ],
-    template: "請用新手聽得懂的方式回答：{{who}}。回答方式：{{what}}。如果不確定，請直接說不確定。",
+    template: "请用新手听得懂的方式回答：{{who}}。回答方式：{{what}}。如果不确定，请直接说不确定。",
   },
   {
     id: "blessing",
-    title: "早安祝福圖",
-    summary: "早安、節慶圖",
+    title: "早安祝福图",
+    summary: "早安、节庆图",
     fields: [
-      { key: "who", label: "要送給誰", placeholder: "例如：家人朋友群組" },
-      { key: "what", label: "今天想說的話", placeholder: "例如：慢慢來，也很好" },
+      { key: "who", label: "要送给谁", placeholder: "例如：家人朋友群组" },
+      { key: "what", label: "今天想说的话", placeholder: "例如：慢慢来，也很好" },
     ],
-    template: "請做一張早安圖，送給{{who}}。圖上文字：{{what}}。字大、背景乾淨、適合傳到手機群組。",
+    template: "请做一张早安图，送给{{who}}。图上文字：{{what}}。字大、背景干净、适合传到手机群组。",
   },
   {
     id: "photo",
     title: "我的照片",
-    summary: "修圖、換背景、做頭像",
+    summary: "修图、换背景、做头像",
     fields: [
-      { key: "who", label: "照片裡有什麼", placeholder: "例如：我站在店門口" },
-      { key: "what", label: "想改成什麼", placeholder: "例如：背景換成乾淨的淺色牆" },
+      { key: "who", label: "照片里有什么", placeholder: "例如：我站在店门口" },
+      { key: "what", label: "想改成什么", placeholder: "例如：背景换成干净的浅色墙" },
     ],
-    template: "請根據我上傳的照片處理。原圖是：{{who}}。我想改成：{{what}}。保留本人樣貌，不要過度美顏。",
+    template: "请根据我上传的照片处理。原图是：{{who}}。我想改成：{{what}}。保留本人样貌，不要过度美颜。",
   },
   {
     id: "scam",
-    title: "防詐查證",
-    summary: "詐騙、假影片",
+    title: "防诈查证",
+    summary: "诈骗、假影片",
     fields: [
-      { key: "who", label: "你看到什麼訊息", placeholder: "例如：有人說中獎要我先匯款" },
-      { key: "what", label: "你最擔心哪一點", placeholder: "例如：對方一直催我保密" },
+      { key: "who", label: "你看到什么讯息", placeholder: "例如：有人说中奖要我先汇款" },
+      { key: "what", label: "你最担心哪一点", placeholder: "例如：对方一直催我保密" },
     ],
     template:
-      "請幫我檢查這則訊息是否可疑：{{who}}。我擔心的是：{{what}}。請列出可疑點、我現在不該做的事，以及可以向誰查證。不要叫我提供密碼或驗證碼。",
+      "请帮我检查这则讯息是否可疑：{{who}}。我担心的是：{{what}}。请列出可疑点、我现在不该做的事，以及可以向谁查证。不要叫我提供密码或验证码。",
   },
   {
     id: "health",
     title: "健康生活",
-    summary: "藥袋、食譜、帳單",
+    summary: "药袋、食谱、帐单",
     fields: [
-      { key: "who", label: "你手上的資料", placeholder: "例如：這張藥袋上的用法" },
-      { key: "what", label: "你想弄懂什麼", placeholder: "例如：飯前還是飯後" },
+      { key: "who", label: "你手上的资料", placeholder: "例如：这张药袋上的用法" },
+      { key: "what", label: "你想弄懂什么", placeholder: "例如：饭前还是饭后" },
     ],
     template:
-      "請用白話整理：{{who}}。我想知道：{{what}}。這不是醫療診斷，若涉及用藥請提醒我向藥師或醫師確認。",
+      "请用白话整理：{{who}}。我想知道：{{what}}。这不是医疗诊断，若涉及用药请提醒我向药师或医师确认。",
   },
   {
     id: "trip",
     title: "旅行",
-    summary: "行程、緊急小卡",
+    summary: "行程、紧急小卡",
     fields: [
-      { key: "who", label: "要去哪裡、幾天", placeholder: "例如：台南兩天一夜" },
-      { key: "what", label: "同行的人與需求", placeholder: "例如：帶長輩，步調慢一點" },
+      { key: "who", label: "要去哪里、几天", placeholder: "例如：台南两天一夜" },
+      { key: "what", label: "同行的人与需求", placeholder: "例如：带长辈，步调慢一点" },
     ],
-    template: "請幫我排一份{{who}}的行程。同行與需求：{{what}}。每天不要排太滿，並列出緊急聯絡小卡欄位。",
+    template: "请帮我排一份{{who}}的行程。同行与需求：{{what}}。每天不要排太满，并列出紧急联络小卡栏位。",
   },
   {
     id: "fun",
     title: "民俗趣味",
-    summary: "解夢、節慶由來",
+    summary: "解梦、节庆由来",
     fields: [
-      { key: "who", label: "你想聊的主題", placeholder: "例如：冬至為什麼要吃湯圓" },
-      { key: "what", label: "想聽故事還是由來", placeholder: "例如：用故事講，最後補一句由來" },
+      { key: "who", label: "你想聊的主题", placeholder: "例如：冬至为什么要吃汤圆" },
+      { key: "what", label: "想听故事还是由来", placeholder: "例如：用故事讲，最后补一句由来" },
     ],
-    template: "請用輕鬆的方式說明：{{who}}。方式：{{what}}。民俗說法請標成趣味參考，不要當成必須照做的指令。",
+    template: "请用轻松的方式说明：{{who}}。方式：{{what}}。民俗说法请标成趣味参考，不要当成必须照做的指令。",
   },
 ];
 
@@ -221,7 +221,7 @@ export const OPEN_APP_LINKS = [
   { name: "Google Flow", href: "https://flow.google.com/" },
 ] as const;
 
-export const COPY_THEN_OPEN_LABEL = "按下方 App：會先複製提示詞，再打開";
+export const COPY_THEN_OPEN_LABEL = "按下方 App：会先复制提示词，再打开";
 
 /** @deprecated Use TOOLBAR_APP_LINKS or OPEN_APP_LINKS */
 export const APP_LINKS = [...TOOLBAR_APP_LINKS];

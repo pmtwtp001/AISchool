@@ -31,7 +31,7 @@ cmd /c "npm.cmd run dev"
 
 1. 用 Google 試算表新增一張表，第一列標題建議：
 
-   `studentId,pin,name,role,status,home,inspiration,toolbox,profile`
+   `studentId,pin,name,role,status,home,inspiration,toolbox,vip,profile`
 
 2. 每一行一位學員。`role` 填 `admin` 或 `student`；`status` 填 `active` 或 `disabled`；模組欄填 `yes` / `no`（或 `開` / `關`）。
 

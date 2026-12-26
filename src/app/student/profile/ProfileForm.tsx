@@ -28,10 +28,10 @@ export function ProfileForm({
       body: JSON.stringify(next),
     });
     if (!response.ok) {
-      setMessage("儲存失敗，請再試一次。");
+      setMessage("储存失败，请再试一次。");
       return;
     }
-    setMessage("已儲存。");
+    setMessage("已储存。");
   }
 
   return (
@@ -42,12 +42,12 @@ export function ProfileForm({
         await save();
       }}
     >
-      <p className="text-sm text-[#5b7190]">學號：{studentId}</p>
+      <p className="text-sm text-[#5b7190]">学号：{studentId}</p>
       <label className="grid gap-1">
         <span>你的名字或店名</span>
         <input
           className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
-          placeholder="例如：小安饅頭店"
+          placeholder="例如：小安馒头店"
           value={form.displayName}
           onChange={(event) => setForm({ ...form, displayName: event.target.value })}
         />
@@ -62,10 +62,10 @@ export function ProfileForm({
         />
       </label>
       <label className="grid gap-1">
-        <span>聯絡電話</span>
+        <span>联络电话</span>
         <input
           className="rounded-2xl border border-[#c9d6ea] px-4 py-3"
-          placeholder="LINE ID 和電話填一個就可以"
+          placeholder="LINE ID 和电话填一个就可以"
           value={form.phone}
           onChange={(event) => setForm({ ...form, phone: event.target.value })}
         />
@@ -75,7 +75,7 @@ export function ProfileForm({
         <div className="grid grid-cols-3 gap-2">
           {(
             [
-              ["standard", "標準"],
+              ["standard", "标准"],
               ["large", "大"],
               ["xlarge", "特大"],
             ] as Array<[FontSize, string]>
@@ -99,7 +99,7 @@ export function ProfileForm({
         </div>
       </fieldset>
       <button className="rounded-2xl bg-[#1f4fbf] px-4 py-3 font-semibold text-white" type="submit">
-        儲存資料
+        储存资料
       </button>
       {message ? <p className="text-sm text-[#1f4fbf]">{message}</p> : null}
     </form>

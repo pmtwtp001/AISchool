@@ -13,10 +13,10 @@ export const authOptions: AuthOptions = {
   providers: [
     CredentialsProvider({
       id: "student",
-      name: "學員學號",
+      name: "学员学号",
       credentials: {
-        studentId: { label: "學號", type: "text" },
-        pin: { label: "密碼", type: "password" },
+        studentId: { label: "学号", type: "text" },
+        pin: { label: "密码", type: "password" },
       },
       async authorize(credentials) {
         const studentId = normalizeStudentId(credentials?.studentId ?? "");

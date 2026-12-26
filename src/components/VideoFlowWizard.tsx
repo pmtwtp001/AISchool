@@ -9,7 +9,7 @@ import { OpenAppAfterCopy } from "@/components/AppOpenLinks";
 const HOST_ROW = {
   id: "host",
   title: "Jordan",
-  summary: "課程主辦單位，產品圖和場景圖都有",
+  summary: "课程主办单位，产品图和场景图都有",
 };
 
 type WizardProps = {
@@ -51,7 +51,7 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
           ← 上一步
         </button>
         <button className="rounded-full border border-[#c9d6ea] px-4 py-2 text-sm" onClick={onBack} type="button">
-          🏠 首頁
+          🏠 首页
         </button>
       </nav>
 
@@ -69,8 +69,8 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
 
       {step === 0 ? (
         <section>
-          <h2 className="text-2xl font-bold text-[#16325c]">選產業</h2>
-          <p className="mt-1 text-[#4d6280]">點最接近的一個，就會到下一步。</p>
+          <h2 className="text-2xl font-bold text-[#16325c]">选产业</h2>
+          <p className="mt-1 text-[#4d6280]">点最接近的一个，就会到下一步。</p>
           <button
             className="mt-4 flex w-full items-center justify-between rounded-2xl border border-[#d9e2f2] bg-white p-4 text-left shadow-sm"
             onClick={() => {
@@ -85,9 +85,9 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
             </span>
             <span className="text-[#1f4fbf]">›</span>
           </button>
-          <h3 className="mb-2 mt-6 text-lg font-semibold">我賣東西</h3>
+          <h3 className="mb-2 mt-6 text-lg font-semibold">我卖东西</h3>
           <div className="grid grid-cols-3 gap-3">
-            {INDUSTRIES.filter((i) => i.group === "我賣東西").map((item) => (
+            {INDUSTRIES.filter((i) => i.group === "我卖东西").map((item) => (
               <button
                 key={item.id}
                 className="flex flex-col items-center gap-1 rounded-2xl border border-[#d9e2f2] bg-white p-2 text-center text-sm"
@@ -102,10 +102,10 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
               </button>
             ))}
           </div>
-          <p className="mt-4 text-center text-sm text-[#1f4fbf]">往下滑，還有 ⌵</p>
-          <h3 className="mb-2 mt-4 text-lg font-semibold">我提供服務</h3>
+          <p className="mt-4 text-center text-sm text-[#1f4fbf]">往下滑，还有 ⌵</p>
+          <h3 className="mb-2 mt-4 text-lg font-semibold">我提供服务</h3>
           <div className="grid grid-cols-3 gap-3">
-            {INDUSTRIES.filter((i) => i.group === "我提供服務").map((item) => (
+            {INDUSTRIES.filter((i) => i.group === "我提供服务").map((item) => (
               <button
                 key={item.id}
                 className="flex flex-col items-center gap-1 rounded-2xl border border-[#d9e2f2] bg-white p-2 text-center text-sm"
@@ -125,10 +125,10 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
 
       {step === 1 ? (
         <section>
-          <h2 className="text-2xl font-bold">你選了：{industry?.title ?? HOST_ROW.title}</h2>
-          <p className="mt-1 text-[#4d6280]">下一步，填兩格就好。</p>
+          <h2 className="text-2xl font-bold">你选了：{industry?.title ?? HOST_ROW.title}</h2>
+          <p className="mt-1 text-[#4d6280]">下一步，填两格就好。</p>
           <button className="mt-4 w-full rounded-2xl bg-[#1f4fbf] py-3 font-semibold text-white" onClick={() => setStep(2)} type="button">
-            繼續
+            继续
           </button>
         </section>
       ) : null}
@@ -159,12 +159,12 @@ export function VideoFlowWizard({ card, onBack, onPromptChange }: WizardProps) {
         <section className="rounded-3xl border border-[#d9e2f2] bg-white p-5">
           <pre className="whitespace-pre-wrap rounded-2xl bg-[#f4f7fc] p-4 text-sm leading-6">{prompt}</pre>
           <button className="mt-4 w-full rounded-2xl bg-[#1f4fbf] py-3 font-semibold text-white" onClick={copyPrompt} type="button">
-            {copied ? "已複製" : "複製提示詞"}
+            {copied ? "已复制" : "复制提示词"}
           </button>
           <div className="mt-4">
             <OpenAppAfterCopy />
           </div>
-          <p className="mt-4 text-xs text-[#5b7190]">示意圖，實際畫面由 AI 製作</p>
+          <p className="mt-4 text-xs text-[#5b7190]">示意图，实际画面由 AI 制作</p>
         </section>
       ) : null}
     </div>

@@ -1,4 +1,4 @@
-/** 在 React 載入前先套用本機字級，避免閃爍且 Netlify 無法寫 store 時仍有效 */
+/** 在 React 载入前先套用本机字级，避免闪烁且 Netlify 无法写 store 时仍有效 */
 export function FontSizeBootScript() {
   return (
     <script
