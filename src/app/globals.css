@@ -6,15 +6,15 @@
 }
 
 html {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 html[data-font-size="large"] {
-  font-size: 20px;
+  font-size: 22px;
 }
 
 html[data-font-size="xlarge"] {
-  font-size: 24px;
+  font-size: 28px;
 }
 
 body {

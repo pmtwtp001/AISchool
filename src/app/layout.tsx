@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_TC } from "next/font/google";
+import { FontSizeBootScript } from "@/components/FontSizeBootScript";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
@@ -19,8 +20,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-Hant">
+    <html lang="zh-Hant" suppressHydrationWarning>
       <body className={`${noto.className} antialiased`}>
+        <FontSizeBootScript />
         <Providers>{children}</Providers>
       </body>
     </html>

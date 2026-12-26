@@ -19,14 +19,22 @@ export function FontSizeToggle({
 }) {
   return (
     <div
-      className={
-        light
-          ? "flex rounded-full border border-white/35 bg-white/10 p-0.5"
-          : "flex rounded-full border border-[#c9d6ea] bg-white p-0.5"
-      }
-      role="group"
-      aria-label="字大小"
+      className={`flex shrink-0 items-center gap-1.5 ${
+        light ? "text-white" : "text-[#16325c]"
+      }`}
     >
+      <span className={`text-xs font-medium ${light ? "text-white/85" : "text-[#5b7190]"}`}>
+        字級
+      </span>
+      <div
+        className={
+          light
+            ? "flex rounded-full border border-white/35 bg-white/10 p-0.5"
+            : "flex rounded-full border border-[#c9d6ea] bg-white p-0.5"
+        }
+        role="group"
+        aria-label="字大小"
+      >
       {OPTIONS.map((option) => {
         const active = value === option.value;
         return (
@@ -51,6 +59,7 @@ export function FontSizeToggle({
           </button>
         );
       })}
+      </div>
     </div>
   );
 }
